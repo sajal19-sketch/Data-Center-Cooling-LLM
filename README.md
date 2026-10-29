@@ -4,7 +4,11 @@ A free, local 7B language model (qwen2.5 via Ollama) that invents zero-water coo
 
 ![The AI's real prototype, SkyDryPhoenixMax, in the 3D lab replay](docs/images/prototype_3d.jpg)
 
-> **Video (2:43):** VIDEO_HERE
+> **Video (2:43):** 
+
+https://github.com/user-attachments/assets/cc89b456-5972-4537-b989-1d0f9b43ddff
+
+
 
 ## Why
 
