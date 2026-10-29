@@ -1,0 +1,70 @@
+{
+  "_note": "Approximate climate values for testing designs, from general climate knowledge, NOT measured design data. temp_mean/amp in C. seasonal_amp = half the summer-winter difference. daily_amp = half the day-night swing. peak_day = day of year of the hottest average (about 200 north, 15 south). water_stress 0-1 (1 = severe). grid_water_L_per_kWh = rough water consumed by power plants per kWh of electricity. Replace with real data (e.g. NOAA, ASHRAE, WRI Aqueduct) for serious work.",
+  "phoenix": {
+    "name": "Phoenix, Arizona (hot desert)",
+    "temp_mean": 24.5, "seasonal_amp": 10.5, "daily_amp": 7.5, "peak_day": 200,
+    "rh_mean": 35, "rh_summer_change": -12,
+    "water_stress": 0.95, "grid_water_L_per_kWh": 1.6,
+    "water_body": null, "district_heat_demand": 0.0,
+    "land_m2_per_MW": 6000, "sky_clarity": 0.95
+  },
+  "dallas": {
+    "name": "Dallas, Texas (hot, humid summers)",
+    "temp_mean": 19.5, "seasonal_amp": 10.0, "daily_amp": 6.0, "peak_day": 205,
+    "rh_mean": 62, "rh_summer_change": -5,
+    "water_stress": 0.7, "grid_water_L_per_kWh": 1.5,
+    "water_body": null, "district_heat_demand": 0.05,
+    "land_m2_per_MW": 8000, "sky_clarity": 0.75
+  },
+  "ashburn": {
+    "name": "Ashburn, Northern Virginia (data center capital)",
+    "temp_mean": 13.5, "seasonal_amp": 12.0, "daily_amp": 5.5, "peak_day": 200,
+    "rh_mean": 66, "rh_summer_change": 4,
+    "water_stress": 0.45, "grid_water_L_per_kWh": 1.8,
+    "water_body": null, "district_heat_demand": 0.1,
+    "land_m2_per_MW": 3000, "sky_clarity": 0.65
+  },
+  "queretaro": {
+    "name": "Queretaro, Mexico (dry highland, fast-growing hub)",
+    "temp_mean": 18.5, "seasonal_amp": 3.5, "daily_amp": 8.0, "peak_day": 140,
+    "rh_mean": 50, "rh_summer_change": 10,
+    "water_stress": 0.85, "grid_water_L_per_kWh": 1.4,
+    "water_body": null, "district_heat_demand": 0.0,
+    "land_m2_per_MW": 7000, "sky_clarity": 0.85
+  },
+  "santiago": {
+    "name": "Santiago, Chile (dry, southern hemisphere)",
+    "temp_mean": 14.5, "seasonal_amp": 6.0, "daily_amp": 8.5, "peak_day": 15,
+    "rh_mean": 60, "rh_summer_change": -12,
+    "water_stress": 0.8, "grid_water_L_per_kWh": 1.1,
+    "water_body": null, "district_heat_demand": 0.05,
+    "land_m2_per_MW": 5000, "sky_clarity": 0.85
+  },
+  "singapore": {
+    "name": "Singapore (hot, humid all year, by the sea)",
+    "temp_mean": 27.5, "seasonal_amp": 1.0, "daily_amp": 3.5, "peak_day": 140,
+    "rh_mean": 82, "rh_summer_change": 0,
+    "water_stress": 0.6, "grid_water_L_per_kWh": 1.0,
+    "water_body": {"type": "sea", "temp_mean": 29.5, "seasonal_amp": 0.8},
+    "district_heat_demand": 0.0,
+    "land_m2_per_MW": 800, "sky_clarity": 0.35
+  },
+  "dublin": {
+    "name": "Dublin, Ireland (mild, cloudy)",
+    "temp_mean": 10.0, "seasonal_amp": 4.5, "daily_amp": 3.5, "peak_day": 205,
+    "rh_mean": 82, "rh_summer_change": -2,
+    "water_stress": 0.3, "grid_water_L_per_kWh": 0.9,
+    "water_body": {"type": "sea", "temp_mean": 11.5, "seasonal_amp": 3.5},
+    "district_heat_demand": 0.35,
+    "land_m2_per_MW": 2500, "sky_clarity": 0.45
+  },
+  "hamina": {
+    "name": "Hamina, Finland (cold, by the sea)",
+    "temp_mean": 5.5, "seasonal_amp": 11.0, "daily_amp": 3.5, "peak_day": 205,
+    "rh_mean": 80, "rh_summer_change": -8,
+    "water_stress": 0.1, "grid_water_L_per_kWh": 0.6,
+    "water_body": {"type": "sea", "temp_mean": 8.0, "seasonal_amp": 8.0},
+    "district_heat_demand": 0.6,
+    "land_m2_per_MW": 4000, "sky_clarity": 0.55
+  }
+}

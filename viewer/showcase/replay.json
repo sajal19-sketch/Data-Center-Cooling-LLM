@@ -1,0 +1,2637 @@
+{
+ "version": 1,
+ "created": "2026-10-29T08:12",
+ "model": "qwen2.5:7b",
+ "mock": false,
+ "study": {
+  "past_designs": 216,
+  "best_past": [
+   "PhoenixSkyDryHybrid: in_chip_microfluidic, dry_cooler, radiative_sky, storage 6.0 h, backup evaporative, supply 60.0C -> physics 85.4, PUE 1.085, score 78.3",
+   "SkyCool Phoenix II: in_chip_microfluidic, dry_cooler, radiative_sky, storage 6.0 h, backup chiller, supply 40.0C -> physics 85.2, PUE 1.085, score 78.2",
+   "SkyCool Phoenix III: in_chip_microfluidic, dry_cooler, radiative_sky, ground_loop, storage 6.0 h, backup chiller, supply 40.0C -> physics 85.2, PUE 1.085, score 78.2",
+   "SpaceCool Phoenix: in_chip_microfluidic, radiative_sky, storage 6.0 h, backup chiller, supply 40.0C -> physics 81.9, PUE 1.138, score 77.5",
+   "PhoenixBoost: in_chip_microfluidic, dry_cooler, ground_loop, storage 6.0 h, backup chiller, supply 40.0C -> physics 85.4, PUE 1.084, score 74.3",
+   "SkyCoolPhoenixHybrid: in_chip_microfluidic, dry_cooler, radiative_sky, evaporative, storage 6.0 h, backup evaporative, supply 40.0C -> physics 84.9, PUE 1.085, score 73.9"
+  ],
+  "lessons": [
+   "Strong so far: designs with 'chip=in_chip_microfluidic' average 83/100 physics (197 designs).",
+   "AVOID: 14 designs failed because: Coolant 40C is hotter than air chips can take (max 27C).",
+   "AVOID: 5 designs failed because: Coolant 35C is hotter than air chips can take (max 27C).",
+   "AVOID: 3 designs failed because: Not enough cooling for 8746 hours/year and no backup (trim='none').",
+   "AVOID: 2 designs failed because: Not enough cooling for 8739 hours/year and no backup (trim='none').",
+   "AVOID: 2 designs failed because: Not enough cooling for 8742 hours/year and no backup (trim='none')."
+  ]
+ },
+ "pages": [
+  {
+   "method": "First principles",
+   "thought_experiment": "Considering the need to handle 600 kW racks without water in any climate, the best approach is to combine dry coolers with radiative sky cooling, scaling the radiative sky area to a significant level to handle the peak heat in hot regions like Phoenix.",
+   "key_insight": "Combining dry coolers and radiative sky cooling can handle the extreme heat in Phoenix while scaling to a 100 MW campus without using water.",
+   "napkin_math": "For Phoenix at 50\u00b0C, a 1 MW rack (600 kW) needs to reject 600 kW. A dry cooler can handle about 200 kW (2x oversize) and radiative sky can provide about 200 W/m2, scaling to 5000 m\u00b2 per MW will cover the remaining 400 kW, providing a total cooling capacity of 600 kW.",
+   "deep_thinking": "1. The real bottleneck here is the need for a cooling solution that can handle 600 kW racks while avoiding water consumption, and ensuring it works in every climate. Additionally, the solution must be economically viable, offering a payback period within 10 years.\n\n2. For the hardest case, let's consider Phoenix at 50\u00b0C. A 1 MW rack (600 kW) must reject 600 kW of heat continuously. At 50\u00b0C, the ambient air temperature is likely well above the chip's maximum allowable temperature, especially in the afternoon. We need to explore options for rejecting this heat without water.\n\n3. Options to consider:\n   - **Dry cooler + Radiative sky**: A dry cooler can work well in the cooler evenings, but radiative sky cooling might be too weak to handle the heat during the peak hours. The issue is scaling the radiative sky to a 100 MW campus while keeping costs manageable.\n   - **Two-phase immersion + Ground loop**: Two-phase immersion can handle the heat but is expensive and requires a PFAS fluid, which is a deal-breaker. The ground loop can provide additional cooling but will be less effective in desert conditions.\n   - **In-chip microfluidic cooling**: This can handle the high heat but is still very expensive. Additionally, it requires manufacturing yields and standards that are not yet established.\n\n4. Given the constraints, the best option is **Dry cooler + Radiative sky** with a significant scaling of the radiative sky area. Here\u2019s why:\n   - **Radiative sky** can provide some cooling, especially during the night or early morning when the sky temperature is lower.\n   - **Dry cooler** can handle the remaining heat, especially during the hottest parts of the day.\n   - Scaling the radiative sky to 5000 m\u00b2 per MW would provide a significant boost in cooling, making it feasible for the 100 MW campus. This area might be large, but it\u2019s a trade-off for not using water.\n   - The dry cooler can be oversized by a factor of 2.0, allowing it to handle the peak heat without needing water.\n   - The design must focus on making the radiative sky panels as efficient as possible, possibly using multi-layer films or high-emissivity materials to improve their performance.\n   - This approach avoids the PFAS fluids and the high costs associated with in-chip microfluidic cooling, while still handling the extreme heat.\n\nThe key insight is that, despite the large area requirement, this solution can be scaled and works across all climates by leveraging the natural temperature difference between the atmosphere and the sky, and by using a dry cooler for the hottest hours.",
+   "call_id": "concept-1-3969",
+   "design": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 5000 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-free organic fluid",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 5000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.06
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": true,
+      "why": "Pilot starts up; coolant 20.0C below the chip limit."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": false,
+      "why": "Coolant 'Water-free organic fluid' runs through outdoor dry_cooler, radiative_sky; at -12C it freezes and bursts the coils."
+     },
+     "scale_up": {
+      "passed": false,
+      "why": "A 100 MW campus needs about 53 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 21,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 3,
+    "total": 5
+   }
+  },
+  {
+   "method": "Thought experiment",
+   "thought_experiment": "Imagine riding one watt of heat from a 600 kW server rack in Phoenix, Arizona, where temperatures can reach 50\u00b0C on the hottest days. The challenge is to cool this heat to below the maximum chip temperature of 60\u00b0C with a delta_T of 12\u00b0C, meaning the coolant needs to be kept at around 48\u00b0C. A hybrid approach combining dry cooling and radiative sky panels seems promising, as it can handle higher densities and avoid PFAS concerns.",
+   "key_insight": "A hybrid system with a dry cooler and radiative sky panels can balance cost and performance for high-density cooling.",
+   "napkin_math": "For 600 kW, a 12\u00b0C delta_T means the coolant temperature needs to be around 48\u00b0C. Assuming a dry cooler can handle 400 kW and radiative sky panels 200 kW, a total of 600 kW can be cooled with this hybrid approach.",
+   "deep_thinking": "1. The real bottleneck here is the cost and payback of designs that can handle 600 kW racks. Existing high-density solutions like in-chip microfluidic cooling are too expensive, while air cooling can't handle the heat.\n\n2. For the hardest case, let's consider Phoenix at 50\u00b0C (122\u00b0F), which is a common peak temperature for data centers. At 600 kW, the total heat to be removed is 600 kW or 600,000 W. In Phoenix, the outside temperature could easily exceed 40\u00b0C (104\u00b0F) on a hot summer day. The chip temperature must not exceed 60\u00b0C (140\u00b0F) to be safe, so the maximum delta_T (temperature difference) is 20\u00b0C (36\u00b0F). With a delta_T of 12\u00b0C (21.6\u00b0F), the coolant temperature would be around 48\u00b0C (118.4\u00b0F).\n\n3. Options:\n   - **High-density in-chip microfluidic cooling**: This could handle 600 kW but might be too expensive for payback.\n   - **Waterless two-phase direct-to-chip cooling**: This avoids water but is extremely expensive.\n   - **A hybrid approach with a dry cooler and radiative sky panels**: This might balance cost and performance but could face issues with land and area requirements.\n\n4. The hybrid approach with a dry cooler and radiative sky panels seems promising. While it might not be as cost-effective as traditional air cooling, it can handle higher densities and avoid the PFAS concerns of waterless systems. The key is to optimize the area of radiative sky panels and the size of the dry cooler to minimize costs while providing sufficient cooling.\n\nThe hybrid approach allows for more flexible design and could potentially offer a good balance between cost and performance. By combining the high efficiency of dry coolers with the additional cooling power of radiative sky panels, we can target a claimed WUE of 0.0 L/kWh and a PUE of 1.06, which is a significant improvement over existing systems. This design would be a real step forward in handling 600 kW racks while remaining cost-effective.",
+   "call_id": "concept-2-3012",
+   "design": {
+    "name": "PhoenixHybridMax600",
+    "one_line": "Hybrid dry cooler and radiative sky panels for 600 kW cooling in Phoenix",
+    "how_it_works": [
+     "Coolant flows through in-chip microfluidic channels to manage 600 kW heat",
+     "Dry cooler rejects 400 kW to the outdoor air",
+     "Radiative sky panels radiate 200 kW to the cold sky",
+     "Thermal storage of 6 hours buffers the system during peak hours"
+    ],
+    "what_is_new": "Combining a dry cooler and radiative sky panels for high-density cooling, ensuring cost-effectiveness while maintaining cooling efficiency.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-free organic fluid",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 48.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.06
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": true,
+      "why": "Pilot starts up; coolant 12.0C below the chip limit."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 362 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": false,
+      "why": "Coolant 'Water-free organic fluid' runs through outdoor dry_cooler, radiative_sky; at -12C it freezes and bursts the coils."
+     },
+     "scale_up": {
+      "passed": false,
+      "why": "A 100 MW campus needs about 33 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 3,
+    "total": 5
+   }
+  },
+  {
+   "method": "Mental prototype",
+   "thought_experiment": "Visualized a data center with a 100 MW campus, running at 600 kW per rack in Phoenix at 50\u00b0C and in humid Singapore. The key was to use in-chip microfluidic cooling for the critical heat zones and radiative sky panels for supplementary cooling, minimizing the overall area and cost while maintaining zero-water usage.",
+   "key_insight": "Combining in-chip microfluidic cooling with radiative sky panels can handle the heat in Phoenix and other climates while maintaining zero-water usage and economic viability.",
+   "napkin_math": "To handle 600 kW at 50\u00b0C in Phoenix, a 40\u00b0C coolant (10\u00b0C delta T) is needed. 600 kW / 10\u00b0C = 60 W per \u00b0C, which requires 3000 m\u00b2 of radiative sky panels per MW, reducing to 2500 m\u00b2 per MW with optimizations. For 100 MW, 250,000 m\u00b2, which is more manageable.",
+   "deep_thinking": "1. The real bottleneck here is the balance between cooling capacity, cost, and water usage. For 600 kW racks in any climate, we need a system that can handle extreme heat without using water or excessive energy, and it must be economically viable.\n\n2. Let's consider the Phoenix site at 50\u00b0C as the hardest case. A 1 MW rack generates 1,000 kW of heat, and we need to handle 600 kW. Assuming we use a 40\u00b0C coolant (60\u00b0C supply temperature), the temperature difference is 10\u00b0C. For Phoenix, we need to reject 600 kW of heat, which is 600,000 W, over an area of 3000 m\u00b2 per MW of radiative sky panels. For a 100 MW campus, that would be 300,000 m\u00b2 of radiative sky panels. This area is enormous and expensive, even before considering the cost of the radiative sky panels themselves.\n\n3. Options:\n   - Radiative Sky Panels: While they can operate in Phoenix, the enormous area required is prohibitive and costly. They also struggle in humid climates and can be inefficient in cloudy or overcast conditions.\n   - Dry Cooler with Evaporative Backup: This could work in Phoenix, but it requires evaporative cooling, which is not zero-water. The backup evaporative cooling would consume significant water in a desert environment.\n   - In-chip Microfluidic Cooling: This can handle the heat, but it is expensive and complex to implement, and the cooling fluid might not be available in large quantities.\n\n4. The best option seems to be a hybrid approach that combines in-chip microfluidic cooling with a smaller footprint of radiative sky panels for additional cooling when needed. This would reduce the overall area required compared to radiative sky panels alone, and the in-chip cooling can handle the high heat density. The key insight is that we need to use the most advanced cooling technology for the highest heat zones while using passive cooling methods for areas where it is less intense. This approach can maintain zero-water usage while still handling extreme heat.\n\nThis design would work in Phoenix and other climates by leveraging the strengths of both technologies: in-chip cooling for the most critical parts and radiative sky panels for supplementary cooling when necessary.",
+   "call_id": "concept-3-8353",
+   "design": {
+    "name": "PhoenixHybridPro",
+    "one_line": "Combines in-chip microfluidic cooling with radiative sky panels for zero-water cooling in extreme climates.",
+    "how_it_works": [
+     "In-chip microfluidic cooling handles the critical heat zones, ensuring no water usage.",
+     "Radiative sky panels provide supplementary cooling in extreme heat conditions, reducing reliance on water-based cooling.",
+     "Thermal storage and backup chiller ensure consistent cooling across all climates."
+    ],
+    "what_is_new": "Integrates in-chip microfluidic cooling with radiative sky panels to handle extreme heat zones while maintaining zero-water usage and reducing area requirements.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-free organic fluid",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 10.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 2500.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.06
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": true,
+      "why": "Pilot starts up; coolant 20.0C below the chip limit."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": false,
+      "why": "Coolant 'Water-free organic fluid' runs through outdoor dry_cooler, radiative_sky; at -12C it freezes and bursts the coils."
+     },
+     "scale_up": {
+      "passed": true,
+      "why": "100 MW fits: about 27.7 hectares of outdoor equipment."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 15,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 4,
+    "total": 5
+   }
+  },
+  {
+   "method": "Inversion",
+   "thought_experiment": "To address the challenge, we need a design that can handle high-density racks (600 kW) while operating with zero water and acceptable energy efficiency. By focusing on the need to eliminate water and handle high heat densities, we can explore a hybrid approach combining in-chip microfluidic cooling and radiative sky cooling.",
+   "key_insight": "Combining high-density in-chip cooling with radiative sky cooling provides a balanced approach to manage heat from high-density racks while ensuring zero water usage.",
+   "napkin_math": "For a 600 kW rack in Phoenix, in-chip cooling can handle 600 kW, leaving 2520 kW for radiative sky cooling. Assuming 3000 m\u00b2 per MW of radiative sky cooling area, the total area needed is 7.5 MW, which can effectively manage the heat load.",
+   "deep_thinking": "1. The real bottleneck here is the need to handle extremely high rack power densities (up to 600 kW) while ensuring zero water usage and acceptable energy efficiency across all climates. This challenge requires a solution that can effectively manage heat removal from high-density racks while minimizing both water and energy consumption.\n\n2. Let's consider the Phoenix scenario, which is the most challenging due to its high ambient temperatures. For a 600 kW rack, we need to manage heat removal in excess of 2520 kW (assuming a 42\u00b0C temperature difference between the supply and return water, and accounting for the heat of vaporization for evaporative systems). To do this, we need to ensure that the solution can handle this heat load while using no water and operating efficiently in Phoenix's extreme heat.\n\n3. Let's explore three options:\n   - **Option 1: In-chip Microfluidic Cooling with Advanced Fluids**:\n     - This approach uses microfluidic channels to cool the chips directly, eliminating the need for water in the server. However, the cost of such chips and fluids could be prohibitive.\n     - What could go wrong: High manufacturing costs and limited availability of suitable fluids.\n   - **Option 2: Radiative Sky Cooling with Thermal Storage**:\n     - This method uses radiative sky cooling panels to emit heat into the cold night sky and stores excess heat in thermal storage tanks for use during peak hours.\n     - What could go wrong: Limited effectiveness in cloudy or humid conditions, and the need for large surface areas.\n   - **Option 3: Hybrid Approach Combining In-chip Cooling and Radiative Sky Cooling**:\n     - This combines the high-density cooling of in-chip microfluidic cooling with the zero-water operation of radiative sky cooling, providing a balanced approach.\n     - What could go wrong: Complex integration and potential increased costs due to multiple cooling methods.\n\n4. Deciding on the best option involves balancing cost, feasibility, and performance across all climates. The **hybrid approach** seems promising as it leverages the high density of in-chip cooling for the most heat-intensive parts and uses radiative sky cooling to handle the remainder, thereby addressing both the high-density and zero-water requirements. This approach also allows for flexibility in managing heat during peak and off-peak hours, potentially leading to better energy efficiency overall.",
+   "call_id": "concept-4-6481",
+   "design": {
+    "name": "PhoenixHybridOptima",
+    "one_line": "Hybrid in-chip microfluidic + radiative sky cooling for high-density racks, zero water usage.",
+    "how_it_works": [
+     "In-chip microfluidic cooling handles the high-density rack heat.",
+     "Radiative sky cooling panels emit heat to the cold night sky.",
+     "Thermal storage tanks manage excess heat for use during peak hours."
+    ],
+    "what_is_new": "Combines high-density in-chip cooling with radiative sky cooling to manage heat from high-density racks while ensuring zero water usage and acceptable energy efficiency.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-free organic fluid",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 60.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 1000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.06
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": false,
+      "why": "Only 0.0C safety margin to the chip limit; any sensor error or hot spot overheats chips."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 360 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": false,
+      "why": "Coolant 'Water-free organic fluid' runs through outdoor dry_cooler, radiative_sky; at -12C it freezes and bursts the coils."
+     },
+     "scale_up": {
+      "passed": false,
+      "why": "A 100 MW campus needs about 35 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 2,
+    "total": 5
+   }
+  },
+  {
+   "method": "Analogy",
+   "thought_experiment": "Consider the extreme heat in Phoenix, Arizona, where air temperatures can reach 50\u00b0C. The challenge is to manage heat dissipation for 600 kW racks without using fresh water. By combining in-chip microfluidic cooling and radiative sky panels, we can handle high temperatures and reduce the need for large land areas, making the solution cost-effective and feasible across all climates.",
+   "key_insight": "In-chip microfluidic cooling can handle extreme heat, and radiative sky panels provide efficient cooling without water, making the solution scalable and cost-effective.",
+   "napkin_math": "For a 600 kW rack in Phoenix, a radiative sky panel area of 6,000 m\u00b2 per MW can provide sufficient cooling. Assuming 6 hours of storage, the system can handle peak temperatures, and the in-chip microfluidic cooling can manage the high heat efficiently.",
+   "deep_thinking": "1. The real bottleneck here is handling the extreme heat in Phoenix, Arizona, where ambient temperatures can reach 50\u00b0C, while ensuring that the heat is rejected without using any fresh water. The challenge is to achieve this while maintaining a high power density, specifically for 600 kW racks, and doing so in a way that is cost-effective and feasible across all climates.\n\n2. For Phoenix, the key temperatures and parameters are:\n   - Ambient air temperature: 50\u00b0C\n   - Heat dissipation per rack: 600 kW\n   - Required area for radiative sky panels: 6,000 m\u00b2 per MW (Phoenix's climate requires more area for efficient cooling).\n   - Storage time needed: 6 hours (to handle extreme heat events).\n\n3. Three potential options and their drawbacks:\n   - **Option 1: Radiative Sky Panels with Storage**:\n     - This would involve a large area of radiative sky panels to handle the high heat, but the cost and area requirement could be prohibitive, especially in densely packed data center campuses.\n     - Drawback: High land requirements and potentially high costs due to the large area needed.\n\n   - **Option 2: Two-Phase Immersion Cooling**:\n     - This would use a PFAS-free fluid to directly cool the chips and reject heat using radiative sky panels or dry coolers.\n     - Drawback: PFAS-free fluids are still expensive and may not be widely available, and the cost and complexity of handling high-density racks could be high.\n\n   - **Option 3: Hybrid Approach with In-Chip Microfluidic Cooling**:\n     - This would involve in-chip microfluidic cooling to handle the high heat and reduce the need for external cooling infrastructure.\n     - Drawback: High cost and complexity of the microfluidic design, as well as the challenge of ensuring reliable operation across all climates.\n\n4. After considering these options, I believe a **hybrid approach with in-chip microfluidic cooling and radiative sky panels** is the most promising. This approach can handle the extreme heat in Phoenix while reducing the need for large land areas. The in-chip microfluidic cooling will be critical for managing the high temperatures, and the radiative sky panels will provide the necessary cooling without requiring water. This solution is innovative because it combines advanced chip-level cooling with passive radiative cooling, potentially addressing the key issues of cost, land use, and efficiency.",
+   "call_id": "concept-5-4923",
+   "design": {
+    "name": "PhoenixRadiativeHybrid",
+    "one_line": "In-chip microfluidic cooling with radiative sky panels for extreme heat and zero water usage.",
+    "how_it_works": [
+     "Coolant flows through micron-scale channels in the chips to manage high temperatures.",
+     "Radiative sky panels radiate heat to the cold night sky, reducing the need for water.",
+     "Thermal storage helps manage extreme heat events by storing coolants during off-peak hours."
+    ],
+    "what_is_new": "Combining in-chip microfluidic cooling with radiative sky panels to manage extreme heat and zero water usage.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-free organic fluid",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 60.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "none",
+    "heat_rejection": [
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.075
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": false,
+      "why": "Only 0.0C safety margin to the chip limit; any sensor error or hot spot overheats chips."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 360 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": false,
+      "why": "Coolant 'Water-free organic fluid' runs through outdoor radiative_sky; at -12C it freezes and bursts the coils."
+     },
+     "scale_up": {
+      "passed": false,
+      "why": "A 100 MW campus needs about 60 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn, phoenix."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 6,
+      "overheat_hours": 18
+     }
+    },
+    "passed": 2,
+    "total": 5
+   }
+  },
+  {
+   "method": "Learn from the record",
+   "thought_experiment": "To achieve the necessary cooling for 600 kW racks while maintaining a low WUE, we need a design that can handle high heat loads and reduce water usage. By combining in-chip microfluidic cooling with radiative sky cooling, we can achieve this. In-chip microfluidic cooling can handle the extreme heat loads, and radiative sky cooling can provide additional cooling during the limited free cooling hours in Phoenix, reducing the overall cooling requirements and costs.",
+   "key_insight": "A hybrid approach that combines in-chip microfluidic cooling with radiative sky cooling can effectively handle high heat loads and reduce water usage.",
+   "napkin_math": "For a 600 kW rack, we need to reject 3600 kW of heat. Assuming each square meter of radiative sky can provide about 25-70 W/m\u00b2, we would need an area of about 25,000-90,000 m\u00b2 to handle the cooling requirements. This can be significantly reduced by using in-chip microfluidic cooling, which can handle the heat without relying on radiative sky cooling during all hours.",
+   "deep_thinking": "1. The real bottleneck here is achieving the necessary cooling for 600 kW racks while maintaining a low water usage effectiveness (WUE) and a cost-effective solution that can be scaled to a 100 MW campus. The current designs that can handle 600 kW racks often come with prohibitive costs, while designs that are affordable struggle to meet the cooling requirements at such extreme density.\n\n2. For the Phoenix 50\u00b0C climate, a 600 kW rack would need to reject approximately 3600 kW of heat (600 kW * 6) during peak hours. To achieve this, we can consider the area and heat rejection methods available. At 50\u00b0C, Phoenix has very limited free cooling hours, so we need to rely heavily on heat rejection methods. Using the rough calculation, if each square meter of radiative sky can provide about 25-70 W/m\u00b2, we would need an area of about 25,000-90,000 m\u00b2 to handle the cooling requirements. This is not feasible in most campus spaces.\n\n3. Options and potential issues:\n   - **Radiative Sky + Dry Cooler**: While radiative sky can provide some cooling, its efficiency drops significantly in hot, dry climates like Phoenix. The dry cooler, on the other hand, might be insufficient in extremely hot days.\n   - **Two-Phase Immersion**: This method can handle high heat loads but often involves PFAS fluids, making it expensive and potentially problematic due to regulations.\n   - **In-Chip Microfluidic Cooling**: This is promising as it can handle 600 kW, but its cost is currently prohibitive, and there are manufacturing and standardization challenges.\n\n4. Given the constraints and failures from past designs, the best approach is to combine **In-Chip Microfluidic Cooling** with **Radiative Sky Cooling**. This option can handle the high heat loads and reduce water usage by using the sky as a natural coolant. However, the radiative sky alone might be insufficient, so we can use a dry cooler as a backup. This hybrid approach addresses the high heat loads and avoids the cost and PFAS concerns of two-phase immersion, while the radiative sky reduces the overall cooling load.\n\nThe key insight here is that a multi-tiered cooling strategy that leverages the most advanced chip-level cooling technology while utilizing natural cooling from the sky can significantly reduce the overall cooling requirements and costs.",
+   "call_id": "concept-6-4243",
+   "design": {
+    "name": "SkyCoolPhoenixUltra",
+    "one_line": "Combines in-chip microfluidic cooling with radiative sky cooling for high-density, water-efficient data center cooling.",
+    "how_it_works": [
+     "In-chip microfluidic cooling cools the chip directly, handling the extreme heat load.",
+     "Radiative sky cooling provides additional cooling during limited free cooling hours in Phoenix.",
+     "Dry cooler acts as a backup during extreme heat conditions."
+    ],
+    "what_is_new": "Combines in-chip microfluidic cooling with radiative sky cooling to achieve high cooling efficiency while maintaining low water usage and cost-effectiveness.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-free organic fluid",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 60.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 2500.0
+     }
+    ],
+    "claimed_wue": 0.1,
+    "claimed_pue": 1.06
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": false,
+      "why": "Only 0.0C safety margin to the chip limit; any sensor error or hot spot overheats chips."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 360 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": false,
+      "why": "Coolant 'Water-free organic fluid' runs through outdoor dry_cooler, radiative_sky; at -12C it freezes and bursts the coils."
+     },
+     "scale_up": {
+      "passed": true,
+      "why": "100 MW fits: about 27.7 hectares of outdoor equipment."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 3,
+    "total": 5
+   }
+  }
+ ],
+ "choice": {
+  "index": 0,
+  "why": "The freezing issue is a fundamental problem that has consistently failed in all lab sessions. By finding a coolant that doesn't freeze at -12\u00b0C, we can ensure that the design works in all climates, which is a critical requirement.",
+  "refinement": "Identify and test a non-freezing coolant that is also effective and cost-efficient before proceeding to the lab.",
+  "novelty": {
+   "novelty": 7,
+   "closest_existing": "3-4",
+   "what_is_actually_new": "Increases the radiative sky panel area significantly to handle extreme heat in Phoenix, and scales to a 100 MW campus. This is a known part in an arrangement not previously reported for such extreme conditions."
+  }
+ },
+ "tests": [
+  {
+   "id": "commissioning",
+   "name": "Commissioning at the design point"
+  },
+  {
+   "id": "rack_density",
+   "name": "600 kW AI rack test"
+  },
+  {
+   "id": "full_year",
+   "name": "Full year in 8 climates"
+  },
+  {
+   "id": "heat_wave",
+   "name": "Phoenix record heat wave (50C, 3 days)"
+  },
+  {
+   "id": "humid",
+   "name": "Singapore humid heat"
+  },
+  {
+   "id": "equipment_failure",
+   "name": "Equipment failure (lose 25% of main cooling)"
+  },
+  {
+   "id": "outage",
+   "name": "Cooling plant trip (ride-through)"
+  },
+  {
+   "id": "freeze",
+   "name": "Winter freeze (coldest site)"
+  },
+  {
+   "id": "scale_up",
+   "name": "Scale-up to a 100 MW campus"
+  },
+  {
+   "id": "economics",
+   "name": "Cost and payback"
+  }
+ ],
+ "preflight": {
+  "checks": [
+   {
+    "mistake": "Cost and payback",
+    "already_ok": false,
+    "change": "changed trim from none to chiller"
+   },
+   {
+    "mistake": "Scale-up to a 100 MW campus",
+    "already_ok": true,
+    "change": "none"
+   },
+   {
+    "mistake": "Winter freeze (coldest site)",
+    "already_ok": true,
+    "change": "none"
+   },
+   {
+    "mistake": "Full year in 8 climates",
+    "already_ok": true,
+    "change": "none"
+   }
+  ],
+  "paper_design": {
+   "name": "SkyDryPhoenixMax",
+   "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+   "how_it_works": [
+    "Uses dry coolers to handle peak heat during the hottest hours.",
+    "Radiative sky panels cool the system during the night and early morning.",
+    "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+    "Dry coolers are oversized to handle the peak heat.",
+    "Radiative sky panels are optimized for high efficiency."
+   ],
+   "what_is_new": "Increases the radiative sky panel area to 5000 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+   "chip_interface": "in_chip_microfluidic",
+   "coolant": "Water-free organic fluid",
+   "fluorinated_fluid": false,
+   "supply_temp_C": 40.0,
+   "delta_T_C": 12.0,
+   "thermal_storage_hours": 6.0,
+   "trim": "chiller",
+   "heat_rejection": [
+    {
+     "method": "dry_cooler",
+     "oversize": 2.0
+    },
+    {
+     "method": "radiative_sky",
+     "area_m2_per_MW": 5000.0
+    }
+   ],
+   "claimed_wue": 0.0,
+   "claimed_pue": 1.06
+  },
+  "paper_passed": 7,
+  "paper_failed": [
+   "freeze",
+   "scale_up",
+   "economics"
+  ],
+  "built_passed": 7
+ },
+ "initial": {
+  "design": {
+   "name": "SkyDryPhoenixMax",
+   "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+   "how_it_works": [
+    "Uses dry coolers to handle peak heat during the hottest hours.",
+    "Radiative sky panels cool the system during the night and early morning.",
+    "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+    "Dry coolers are oversized to handle the peak heat.",
+    "Radiative sky panels are optimized for high efficiency."
+   ],
+   "what_is_new": "Increases the radiative sky panel area to 5000 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+   "chip_interface": "in_chip_microfluidic",
+   "coolant": "Water-free organic fluid",
+   "fluorinated_fluid": false,
+   "supply_temp_C": 40.0,
+   "delta_T_C": 12.0,
+   "thermal_storage_hours": 6.0,
+   "trim": "chiller",
+   "heat_rejection": [
+    {
+     "method": "dry_cooler",
+     "oversize": 2.0
+    },
+    {
+     "method": "radiative_sky",
+     "area_m2_per_MW": 5000.0
+    }
+   ],
+   "claimed_wue": null,
+   "claimed_pue": null
+  },
+  "results": [
+   {
+    "id": "commissioning",
+    "name": "Commissioning at the design point",
+    "passed": true,
+    "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+    "hint": "",
+    "readings": {
+     "supply_C": 40.0,
+     "return_C": 52.0,
+     "chip_limit_C": 60,
+     "margin_C": 20.0,
+     "input_problems": 0
+    }
+   },
+   {
+    "id": "rack_density",
+    "name": "600 kW AI rack test",
+    "passed": true,
+    "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+    "hint": "",
+    "readings": {
+     "rack_kW_supported": 1000,
+     "target_kW": 600,
+     "technology_readiness": 4
+    }
+   },
+   {
+    "id": "full_year",
+    "name": "Full year in 8 climates",
+    "passed": true,
+    "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+    "hint": "",
+    "readings": {
+     "PUE": 1.085,
+     "baseline_PUE": 1.095,
+     "onsite_water_L_per_kWh": 0.0,
+     "cooling_water_L_per_kWh": 0.106,
+     "baseline_cooling_water": 0.118,
+     "chiller_hours": {
+      "Phoenix": 34,
+      "Dallas": 0,
+      "Ashburn": 0,
+      "Queretaro": 0,
+      "Santiago": 0,
+      "Singapore": 0,
+      "Dublin": 0,
+      "Hamina": 0
+     }
+    }
+   },
+   {
+    "id": "heat_wave",
+    "name": "Phoenix record heat wave (50C, 3 days)",
+    "passed": true,
+    "why": "Rides out a 50C heat wave with peak cooling power 0.238 (baseline 0.277).",
+    "hint": "",
+    "readings": {
+     "peak_air_C": 50.0,
+     "overheat_hours": 0,
+     "peak_cooling_power_per_MW_IT": 0.238,
+     "baseline_peak": 0.277,
+     "extra_chiller_hours": 8
+    }
+   },
+   {
+    "id": "humid",
+    "name": "Singapore humid heat",
+    "passed": true,
+    "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+    "hint": "",
+    "readings": {
+     "PUE_singapore": 1.085,
+     "baseline_PUE_singapore": 1.099,
+     "water_L_per_kWh": 0.0,
+     "chiller_hours": 0,
+     "overheat_hours": 0
+    }
+   },
+   {
+    "id": "equipment_failure",
+    "name": "Equipment failure (lose 25% of main cooling)",
+    "passed": true,
+    "why": "Survives losing 25% of dry_cooler; peak power rises from 0.193 to 0.212.",
+    "hint": "",
+    "readings": {
+     "failed_part": "25% of dry_cooler",
+     "overheat_hours": 0,
+     "peak_power_normal": 0.193,
+     "peak_power_with_failure": 0.212
+    }
+   },
+   {
+    "id": "outage",
+    "name": "Cooling plant trip (ride-through)",
+    "passed": true,
+    "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+    "hint": "",
+    "readings": {
+     "ride_through_minutes": 362.8,
+     "required_minutes": 5,
+     "storage_hours": 6.0
+    }
+   },
+   {
+    "id": "freeze",
+    "name": "Winter freeze (coldest site)",
+    "passed": false,
+    "why": "Coolant 'Water-free organic fluid' runs through outdoor dry_cooler, radiative_sky; at -12C it freezes and bursts the coils.",
+    "hint": "Use water-glycol in outdoor loops (or an intermediate heat exchanger).",
+    "readings": {
+     "coldest_air_C": -12.2,
+     "outdoor_equipment": [
+      "dry_cooler",
+      "radiative_sky"
+     ],
+     "coolant": "Water-free organic fluid"
+    }
+   },
+   {
+    "id": "scale_up",
+    "name": "Scale-up to a 100 MW campus",
+    "passed": false,
+    "why": "A 100 MW campus needs about 53 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn.",
+    "hint": "Shrink the biggest item in the breakdown: panel area, borehole field, or storage tank.",
+    "readings": {
+     "outdoor_land_m2_per_MW": 5269,
+     "breakdown_m2_per_MW": {
+      "dry_cooler": 240,
+      "radiative_sky": 5000,
+      "storage_tank": 29
+     },
+     "land_100MW_hectares": 52.7,
+     "storage_tank_100MW_m3": 43000,
+     "boreholes_100MW": 0,
+     "fits_at": [
+      "phoenix",
+      "dallas",
+      "queretaro"
+     ]
+    }
+   },
+   {
+    "id": "economics",
+    "name": "Cost and payback",
+    "passed": false,
+    "why": "Costs $1,178,000/MW more and saves $7,008/MW/year: payback 168 years.",
+    "hint": "Cut the most expensive part or improve PUE further.",
+    "readings": {
+     "capex_per_MW": 2198000.0,
+     "baseline_capex_per_MW": 1020000.0,
+     "energy_saving_per_MW_year": 7008,
+     "heat_sales_per_MW_year": 0,
+     "payback_years": 168.1
+    }
+   }
+  ]
+ },
+ "experiments": [
+  {
+   "n": 1,
+   "target_id": "freeze",
+   "target": "Winter freeze (coldest site)",
+   "thinking": "1. The real bottleneck here is the freezing point of the coolant in the outdoor systems during the coldest conditions. The 'Water-free organic fluid' failed at -12C, which is a critical temperature for the coldest site.\n\n2. For the hardest case, let's consider Phoenix, which is one of the coldest sites. The coldest temperature in Phoenix can drop to -12C, and the system needs to handle a 1 MW load. The outdoor equipment, including the dry cooler and radiative sky panels, must operate effectively even at these temperatures. The surface area of the radiative sky panels is 5000 m\u00b2 per MW, and the dry cooler is oversized by a factor of 2.0. The total outdoor equipment area is 5000 m\u00b2 * 1 MW = 5000 m\u00b2. The system must handle the heat rejection requirements even at -12C.\n\n3. Options to consider:\n   - **Replace the coolant with water-glycol in the outdoor loops**: This would increase the freezing point but might still be problematic at -12C.\n   - **Add an intermediate heat exchanger**: This could isolate the coolant from the outdoor environment, but it might add complexity and cost.\n   - **Use a different coolant with a higher freezing point**: This could be more expensive and might not be readily available.\n\n4. I decide to replace the 'Water-free organic fluid' with water-glycol in the outdoor loops. The reason is that water-glycol is a well-established coolant that can handle much lower temperatures without freezing. It is also cost-effective and readily available. While it might not be as efficient as the original coolant, it will ensure the system can operate safely in the coldest conditions.\n\nBy making this change, we address the critical issue of freezing and ensure the system can operate reliably in the coldest sites.",
+   "call_id": "experiment-9-3997",
+   "hypothesis": "The failure occurred due to the 'Water-free organic fluid' freezing at -12C in the outdoor dry cooler and radiative sky systems.",
+   "change": "Replace the 'Water-free organic fluid' with water-glycol in the outdoor loops of the dry cooler and radiative sky systems.",
+   "prediction": "The instruments will show that the system operates without freezing issues, maintaining consistent cooling performance even at -12C.",
+   "design_before": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 5000 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-free organic fluid",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 5000.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "design_after": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 5000 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 5000.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 52.0,
+      "chip_limit_C": 60,
+      "margin_C": 20.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": true,
+     "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+     "hint": "",
+     "readings": {
+      "PUE": 1.085,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.106,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 34,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.238 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.238,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 8
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.099,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of dry_cooler; peak power rises from 0.193 to 0.212.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of dry_cooler",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.193,
+      "peak_power_with_failure": 0.212
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 362.8,
+      "required_minutes": 5,
+      "storage_hours": 6.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -12.2,
+      "outdoor_equipment": [
+       "dry_cooler",
+       "radiative_sky"
+      ],
+      "coolant": "Water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": false,
+     "why": "A 100 MW campus needs about 53 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn.",
+     "hint": "Shrink the biggest item in the breakdown: panel area, borehole field, or storage tank.",
+     "readings": {
+      "outdoor_land_m2_per_MW": 5269,
+      "breakdown_m2_per_MW": {
+       "dry_cooler": 240,
+       "radiative_sky": 5000,
+       "storage_tank": 29
+      },
+      "land_100MW_hectares": 52.7,
+      "storage_tank_100MW_m3": 43000,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "queretaro"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $1,178,000/MW more and saves $7,008/MW/year: payback 168 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 2198000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 7008,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 168.1
+     }
+    }
+   ],
+   "kept": true,
+   "target_passed": true,
+   "broke": [],
+   "before": 7,
+   "after": 8,
+   "conclusion": "CONFIRMED - change kept"
+  },
+  {
+   "n": 2,
+   "target_id": "scale_up",
+   "target": "Scale-up to a 100 MW campus",
+   "thinking": "1. The real bottleneck here is the area of radiative sky panels. The current design requires an impractically large area to cover a 100 MW campus, which exceeds the typical land availability in Ashburn.\n\n2. Let's do the rough numbers for the hardest case, which is Phoenix, where the radiative sky panels are most effective. A 100 MW campus would need 5000 m\u00b2 per MW * 100 MW = 500,000 m\u00b2 of radiative sky panels. This is equivalent to 50 hectares, which is significantly larger than the typical land available in Ashburn.\n\n3. Here are a few options and their potential drawbacks:\n   - **Reduce the area of radiative sky panels**: This could lead to insufficient cooling during peak heat periods, potentially causing the system to overheat.\n   - **Increase the efficiency of radiative sky panels**: This might be technically challenging and could increase costs.\n   - **Use a combination of methods**: This could be more complex to implement and might not fully utilize the land available.\n\n4. I decide to reduce the area of radiative sky panels. This option is the most straightforward and has been proven to work in previous tests. It allows us to fit within the land constraints while maintaining the system's performance. The potential drawback is that the system might need additional cooling capacity, but given the success of reducing the area in previous tests, this risk is manageable.\n\nThe updated design will be:\n\n```json\n{\n \"name\": \"SkyDryPhoenixMax\",\n \"one_line\": \"Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.\",\n \"how_it_works\": [\n  \"Uses dry coolers to handle peak heat during the hottest hours.\",\n  \"Radiative sky panels cool the system during the night and early morning.\",\n  \"Scalable design to handle a 100 MW campus with large radiative sky panels.\",\n  \"Dry coolers are oversized to handle the peak heat.\",\n  \"Radiative sky panels are optimized for high efficiency.\"\n ],\n \"what_is_new\": \"Increases the radiative sky panel area to 4500 m\\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.\",\n \"chip_interface\": \"in_chip_microfluidic\",\n \"coolant\": \"Water-glycol\",\n \"fluorinated_fluid\": false,\n \"supply_temp_C\": 40.0,\n \"delta_T_C\": 12.0,\n \"thermal_storage_hours\": 6.0,\n \"trim\": \"chiller\",\n \"heat_rejection\": [\n  {\n   \"method\": \"dry_cooler\",\n   \"oversize\": 2.0\n  },\n  {\n   \"method\": \"radiative_sky\",\n   \"area_m2_per_MW\": 4500.0\n  }\n ],\n \"claimed_wue\": null,\n \"claimed_pue\": null\n}\n```",
+   "call_id": "experiment-10-8860",
+   "hypothesis": "The failure occurred due to the impractically large area requirement for radiative sky panels, which exceeds the typical land availability in Ashburn.",
+   "change": "reduce the area of radiative sky panels from 5000.0 m\u00b2 per MW to 4500.0 m\u00b2 per MW",
+   "prediction": "The instruments will show a slight increase in peak cooling power required during extreme heat events, but the system will still operate within the land constraints of Ashburn and pass the scale-up test.",
+   "design_before": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 5000 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 5000.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "design_after": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 4500 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 4500.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 52.0,
+      "chip_limit_C": 60,
+      "margin_C": 20.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": true,
+     "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+     "hint": "",
+     "readings": {
+      "PUE": 1.085,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.106,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 37,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.239 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.239,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 7
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.099,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of dry_cooler; peak power rises from 0.208 to 0.214.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of dry_cooler",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.208,
+      "peak_power_with_failure": 0.214
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 362.8,
+      "required_minutes": 5,
+      "storage_hours": 6.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -12.2,
+      "outdoor_equipment": [
+       "dry_cooler",
+       "radiative_sky"
+      ],
+      "coolant": "Water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": false,
+     "why": "A 100 MW campus needs about 48 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn.",
+     "hint": "Shrink the biggest item in the breakdown: panel area, borehole field, or storage tank.",
+     "readings": {
+      "outdoor_land_m2_per_MW": 4769,
+      "breakdown_m2_per_MW": {
+       "dry_cooler": 240,
+       "radiative_sky": 4500,
+       "storage_tank": 29
+      },
+      "land_100MW_hectares": 47.7,
+      "storage_tank_100MW_m3": 43000,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "queretaro",
+       "santiago"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $1,141,000/MW more and saves $7,008/MW/year: payback 163 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 2161000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 7008,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 162.8
+     }
+    }
+   ],
+   "kept": true,
+   "target_passed": false,
+   "broke": [],
+   "before": 8,
+   "after": 8,
+   "conclusion": "kept (overall better), but the target test still fails"
+  },
+  {
+   "n": 3,
+   "target_id": "scale_up",
+   "target": "Scale-up to a 100 MW campus",
+   "thinking": "1. The real bottleneck here is the land availability for the radiative sky panels. The prototype design requires a vast area of outdoor equipment, which is not feasible in Ashburn, a typical location for data centers.\n\n2. For the hardest case, let's consider Phoenix, where the radiative sky panels are most effective. Phoenix has extreme heat, and the radiative sky panels are designed to handle this. The total area required for the radiative sky panels in a 100 MW campus is 450,000 m\u00b2 (100 MW * 4500 m\u00b2 per MW). This is equivalent to about 111 acres or 45 hectares. Given that Ashburn typically has limited space, this area is impractical.\n\n3. Options to consider:\n   - Reduce the area of radiative sky panels: This could potentially reduce the land requirement but might compromise the cooling efficiency during extreme heat events.\n   - Increase the efficiency of the radiative sky panels: This could involve optimizing the panel design or material to handle higher temperatures with less area, but this might be challenging and could lead to increased costs.\n   - Use a combination of methods: Introduce other cooling methods like ground loops or heat reuse to complement the radiative sky panels, but this might not fully address the land issue and could complicate the design.\n\n4. I decide to reduce the area of radiative sky panels. This is the most straightforward and effective way to address the land availability issue. While it might slightly reduce the cooling efficiency, it allows the design to fit within the typical land constraints of Ashburn. The trade-off is acceptable given the critical need to fit the design within practical land limitations. This approach has been successful in previous tests and is a proven method to manage the land requirement without overcomplicating the design.\n\nThis decision is based on the fact that reducing the area of radiative sky panels has been effective in previous tests, and it directly addresses the primary constraint of land availability.",
+   "call_id": "experiment-11-5841",
+   "hypothesis": "The failure is due to the impractically large area requirement for radiative sky panels, which exceeds the typical land availability in Ashburn.",
+   "change": "reduce the area of radiative sky panels from 4500.0 m\u00b2 per MW to 3000.0 m\u00b2 per MW",
+   "prediction": "The instruments will show a slightly reduced cooling capacity during extreme heat events in Phoenix, but the design will fit within the typical land constraints of Ashburn, allowing the prototype to be deployed.",
+   "design_before": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 4500 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 4500.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "design_after": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 3000.0 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 52.0,
+      "chip_limit_C": 60,
+      "margin_C": 20.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": true,
+     "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+     "hint": "",
+     "readings": {
+      "PUE": 1.085,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.106,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 69,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.241 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.241,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 8
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.099,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of dry_cooler; peak power rises from 0.22 to 0.223.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of dry_cooler",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.22,
+      "peak_power_with_failure": 0.223
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 362.8,
+      "required_minutes": 5,
+      "storage_hours": 6.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -12.2,
+      "outdoor_equipment": [
+       "dry_cooler",
+       "radiative_sky"
+      ],
+      "coolant": "Water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": false,
+     "why": "A 100 MW campus needs about 33 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn.",
+     "hint": "Shrink the biggest item in the breakdown: panel area, borehole field, or storage tank.",
+     "readings": {
+      "outdoor_land_m2_per_MW": 3269,
+      "breakdown_m2_per_MW": {
+       "dry_cooler": 240,
+       "radiative_sky": 3000,
+       "storage_tank": 29
+      },
+      "land_100MW_hectares": 32.7,
+      "storage_tank_100MW_m3": 43000,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "queretaro",
+       "santiago",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $1,009,000/MW more and saves $7,008/MW/year: payback 144 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 2029000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 7008,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 144.0
+     }
+    }
+   ],
+   "kept": true,
+   "target_passed": false,
+   "broke": [],
+   "before": 8,
+   "after": 8,
+   "conclusion": "kept (overall better), but the target test still fails"
+  },
+  {
+   "n": 4,
+   "target_id": "scale_up",
+   "target": "Scale-up to a 100 MW campus",
+   "thinking": "1. The real bottleneck here is the land availability for the radiative sky panels. Ashburn has limited outdoor space, and the initial design requires 33 hectares, which is significantly more than typically available.\n\n2. For the hardest case, let's consider the Phoenix climate, which has the highest cooling demand. Phoenix experiences extreme heat, and the radiative sky panels are critical for handling the peak cooling power. At a 100 MW scale, the panels would need to cover 300,000 m\u00b2 (300,000 m\u00b2 / 100 MW = 3000 m\u00b2 per MW). This is impractical given the land constraints in Ashburn.\n\n3. Here are three options:\n   - **Reduce the area of radiative sky panels**: This would decrease the land requirement but might compromise the cooling capacity during peak heat.\n   - **Optimize the design for lower cooling demand**: This could involve reducing the chip power or improving the chip efficiency, but it would likely affect the overall performance.\n   - **Use alternative cooling methods**: Introducing additional cooling methods like ground loops or water bodies could help, but they might increase costs and complexity.\n\n4. I decide to reduce the area of radiative sky panels to 2250.0 m\u00b2 per MW. This option keeps the design scalable while reducing the land requirement to 225,000 m\u00b2 (2250 m\u00b2 per MW * 100 MW). This is still a significant area but more feasible for Ashburn. The risk is that the cooling capacity might be reduced during extreme heat, but the design should still handle the majority of the cooling demand with the dry coolers and storage.\n\nBy making this change, we can maintain the overall performance while fitting within the land constraints of Ashburn.",
+   "call_id": "experiment-12-8509",
+   "hypothesis": "The failure is due to the impractically large area requirement for radiative sky panels, which exceeds the typical land availability in Ashburn.",
+   "change": "reduce the area of radiative sky panels from 3000.0 m\u00b2 per MW to 2250.0 m\u00b2 per MW",
+   "prediction": "The instruments will show that the design can now fit within the land constraints of Ashburn, reducing the outdoor equipment area to 225,000 m\u00b2, while still maintaining a high PUE and handling the majority of the cooling demand with the dry coolers and storage.",
+   "design_before": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 3000.0 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "design_after": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 2250.0 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 2250.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 52.0,
+      "chip_limit_C": 60,
+      "margin_C": 20.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": true,
+     "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+     "hint": "",
+     "readings": {
+      "PUE": 1.085,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.106,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 94,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.243 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.243,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 6
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.099,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of dry_cooler; peak power rises from 0.224 to 0.227.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of dry_cooler",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.224,
+      "peak_power_with_failure": 0.227
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 362.8,
+      "required_minutes": 5,
+      "storage_hours": 6.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -12.2,
+      "outdoor_equipment": [
+       "dry_cooler",
+       "radiative_sky"
+      ],
+      "coolant": "Water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 25.2 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 2519,
+      "breakdown_m2_per_MW": {
+       "dry_cooler": 240,
+       "radiative_sky": 2250,
+       "storage_tank": 29
+      },
+      "land_100MW_hectares": 25.2,
+      "storage_tank_100MW_m3": 43000,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $921,000/MW more and saves $7,008/MW/year: payback 131 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1941000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 7008,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 131.4
+     }
+    }
+   ],
+   "kept": true,
+   "target_passed": true,
+   "broke": [],
+   "before": 8,
+   "after": 9,
+   "conclusion": "CONFIRMED - change kept"
+  },
+  {
+   "n": 5,
+   "target_id": "economics",
+   "target": "Cost and payback",
+   "thinking": "1. The real bottleneck here is the cost, specifically the excessive capital expenditure (capex) that is making the payback period unacceptably long. The additional cost of $921,000/MW more than the baseline is the main issue.\n\n2. Let's consider the Phoenix climate, which is the hardest case due to its extreme heat. The prototype uses 2250.0 m\u00b2 per MW of radiative sky panels, which is the largest area used in the tests. The outdoor area required for the 100 MW campus would be 2250.0 m\u00b2/MW * 100 MW = 225,000 m\u00b2. This is impractically large, especially in densely populated areas like Phoenix.\n\n3. Options to consider:\n   - Reduce the area of radiative sky panels: This could potentially lower the capex but might compromise the cooling capacity during peak heat.\n   - Increase the efficiency of the dry coolers: This could reduce the reliance on radiative sky panels, but it might require additional capital investment.\n   - Optimize the trim method: Using a chiller during extreme heat could help, but it would increase energy costs.\n\n4. I decide to reduce the area of radiative sky panels. The reason is that the current design already uses a large area, and increasing the efficiency of the dry coolers or optimizing the trim method would require significant changes that might not necessarily reduce costs. By reducing the area, we can lower the capex while maintaining the overall performance of the system. The radiative sky panels are a significant cost driver, and by reducing their area, we can make the design more feasible and cost-effective.\n\nThis approach aligns with the lab engineer's hint to cut the most expensive part or improve PUE further. Reducing the area of radiative sky panels will likely reduce the capex while still providing adequate cooling, especially considering the scalable design that can handle a 100 MW campus.",
+   "call_id": "experiment-13-5334",
+   "hypothesis": "The excessive capital expenditure (capex) is due to the impractically large area of radiative sky panels, which is the most expensive part of the design.",
+   "change": "reduce the area of radiative sky panels from 2250.0 m\u00b2 per MW to 1500.0 m\u00b2 per MW",
+   "prediction": "The instruments will show a reduction in the capex per MW, potentially improving the payback period, while the PUE and cooling performance should remain acceptable.",
+   "design_before": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Increases the radiative sky panel area to 2250.0 m\u00b2 per MW, allowing it to handle the extreme heat in Phoenix while scaling to a 100 MW campus.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 2250.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "design_after": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Decreases the radiative sky panel area to 1500.0 m\u00b2 per MW, making the design more cost-effective while still handling extreme heat in Phoenix.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 1500.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 52.0,
+      "chip_limit_C": 60,
+      "margin_C": 20.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": true,
+     "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+     "hint": "",
+     "readings": {
+      "PUE": 1.085,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.106,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 142,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.244 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.244,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 4
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.099,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of dry_cooler; peak power rises from 0.228 to 0.231.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of dry_cooler",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.228,
+      "peak_power_with_failure": 0.231
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 362.8,
+      "required_minutes": 5,
+      "storage_hours": 6.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -12.2,
+      "outdoor_equipment": [
+       "dry_cooler",
+       "radiative_sky"
+      ],
+      "coolant": "Water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 17.7 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 1769,
+      "breakdown_m2_per_MW": {
+       "dry_cooler": 240,
+       "radiative_sky": 1500,
+       "storage_tank": 29
+      },
+      "land_100MW_hectares": 17.7,
+      "storage_tank_100MW_m3": 43000,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $822,000/MW more and saves $7,008/MW/year: payback 117 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1842000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 7008,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 117.3
+     }
+    }
+   ],
+   "kept": true,
+   "target_passed": false,
+   "broke": [],
+   "before": 9,
+   "after": 9,
+   "conclusion": "kept (overall better), but the target test still fails"
+  },
+  {
+   "n": 6,
+   "target_id": "economics",
+   "target": "Cost and payback",
+   "thinking": "1. The real bottleneck here is the high capital expenditure (Capex) due to the large area requirement for radiative sky panels. This is the most expensive part of the design and is a significant contributor to the long payback period.\n\n2. Let's consider the hardest case, which is Phoenix during its extreme heat wave. The peak cooling power required is 0.244 per MW IT, and the system uses radiative sky panels to handle the night-time cooling. With the current design, the radiative sky panels cover 1500 m\u00b2 per MW, which is a substantial area. For a 100 MW campus, this would require 150,000 m\u00b2 of radiative sky panels. This area is expensive and exceeds typical land availability, leading to high Capex.\n\n3. Options to consider:\n   - **Reduce the area of radiative sky panels further**: This could reduce the Capex but might not be sufficient to handle the extreme heat in Phoenix.\n   - **Increase the efficiency of the radiative sky panels**: This could reduce the area needed but may not be practical or cost-effective.\n   - **Use a different heat rejection method**: Introduce a water-based method like evaporative cooling to replace some of the radiative sky panels, which might be more cost-effective.\n\n4. I decide to use a water-based method like evaporative cooling to replace some of the radiative sky panels. This approach can reduce the area requirement and the associated Capex, while still providing effective cooling. The potential downside is that evaporative cooling might not perform as well in very dry environments, but it can be optimized for Phoenix's climate.\n\nBy implementing this change, we can reduce the land requirement and Capex, potentially improving the payback period. Here is the updated design:\n\n```json\n{\n \"name\": \"SkyDryPhoenixMax2\",\n \"one_line\": \"Combines dry coolers, radiative sky panels, and evaporative cooling for extreme heat rejection in Phoenix.\",\n \"how_it_works\": [\n  \"Uses dry coolers to handle peak heat during the hottest hours.\",\n  \"Radiative sky panels cool the system during the night and early morning.\",\n  \"Evaporative cooling is used to supplement the radiative sky panels during the hottest days.\",\n  \"Scalable design to handle a 100 MW campus with a mix of radiative sky and evaporative cooling.\",\n  \"Dry coolers are oversized to handle the peak heat.\",\n  \"Radiative sky panels and evaporative cooling are optimized for high efficiency.\"\n ],\n \"what_is_new\": \"Introduces evaporative cooling to replace some of the radiative sky panels, reducing the area requirement and Capex.\",\n \"chip_interface\": \"in_chip_microfluidic\",\n \"coolant\": \"Water-glycol\",\n \"fluorinated_fluid\": false,\n \"supply_temp_C\": 40.0,\n \"delta_T_C\": 12.0,\n \"thermal_storage_hours\": 6.0,\n \"trim\": \"chiller\",\n \"heat_rejection\": [\n  {\n   \"method\": \"dry_cooler\",\n   \"oversize\": 2.0\n  },\n  {\n   \"method\": \"radiative_sky\",\n   \"area_m2_per_MW\": 1200.0\n  },\n  {\n   \"method\": \"evaporative\",\n   \"area",
+   "call_id": "experiment-14-4213",
+   "hypothesis": "The high capital expenditure (Capex) is due to the large area requirement for radiative sky panels, which is the most expensive part of the design.",
+   "change": "Introduce evaporative cooling to replace some of the radiative sky panels, reducing the area requirement and Capex.",
+   "prediction": "The instruments will show a reduction in the required outdoor land area and a decrease in the Capex, potentially improving the payback period.",
+   "design_before": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Decreases the radiative sky panel area to 1500.0 m\u00b2 per MW, making the design more cost-effective while still handling extreme heat in Phoenix.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 1500.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "design_after": {
+    "name": "SkyDryPhoenixMax2",
+    "one_line": "Combines dry coolers, radiative sky panels, and evaporative cooling for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Evaporative cooling is used to supplement the radiative sky panels during the hottest days.",
+     "Scalable design to handle a 100 MW campus with a mix of radiative sky and evaporative cooling.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels and evaporative cooling are optimized for high efficiency."
+    ],
+    "what_is_new": "Introduces evaporative cooling to replace some of the radiative sky panels, reducing the area requirement and Capex.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 1200.0
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 52.0,
+      "chip_limit_C": 60,
+      "margin_C": 20.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": true,
+     "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+     "hint": "",
+     "readings": {
+      "PUE": 1.085,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.006,
+      "cooling_water_L_per_kWh": 0.112,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 0,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.09 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.09,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.099,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of dry_cooler; peak power rises from 0.09 to 0.09.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of dry_cooler",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.09,
+      "peak_power_with_failure": 0.09
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 362.8,
+      "required_minutes": 5,
+      "storage_hours": 6.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -12.2,
+      "outdoor_equipment": [
+       "dry_cooler",
+       "radiative_sky",
+       "evaporative"
+      ],
+      "coolant": "Water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 15.1 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 1509,
+      "breakdown_m2_per_MW": {
+       "dry_cooler": 240,
+       "radiative_sky": 1200,
+       "evaporative": 40,
+       "storage_tank": 29
+      },
+      "land_100MW_hectares": 15.1,
+      "storage_tank_100MW_m3": 43000,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $862,000/MW more and saves $7,008/MW/year: payback 123 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1882000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 7008,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 123.0
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [],
+   "before": 9,
+   "after": 9,
+   "conclusion": "REJECTED - change reverted"
+  },
+  {
+   "n": 7,
+   "target_id": "economics",
+   "target": "Cost and payback",
+   "thinking": "1. The real bottleneck here is the high capital expenditure (Capex) due to the impractically large area requirement for radiative sky panels. This area is the most expensive part of the design and is causing the payback period to be excessively long.\n\n2. For the hardest case, let's consider Phoenix, where the heat rejection requirements are the most stringent. The prototype uses 1500.0 m\u00b2 per MW of radiative sky panels. For a 100 MW campus, this would require 150,000 m\u00b2 of outdoor equipment. The cost of this area is significant, and the payback period is 117 years, which is unfeasible.\n\n3. Here are a few options and their potential drawbacks:\n   - **Reduce the area of radiative sky panels further:** This could reduce the cost but might compromise the system's ability to handle extreme heat in Phoenix.\n   - **Optimize the dry cooler design:** This could improve the system's performance during peak heat but might not significantly reduce the overall cost.\n   - **Improve the thermal storage efficiency:** This could help in managing the heat during peak hours but would not directly address the high Capex issue.\n\n4. I decide to reduce the area of radiative sky panels further to 1000.0 m\u00b2 per MW. This change will directly address the high Capex issue while potentially maintaining the system's performance. The risk is that the system might struggle to handle extreme heat in Phoenix, but given the current design's robustness, this should be manageable. Additionally, optimizing the dry cooler design and improving thermal storage efficiency could be secondary steps to ensure the system's reliability.\n\nThis approach balances cost and performance, making the design more feasible in the real world.",
+   "call_id": "experiment-15-5158",
+   "hypothesis": "The high capital expenditure (Capex) is due to the impractically large area requirement for radiative sky panels, which is the most expensive part of the design and is causing the payback period to be excessively long.",
+   "change": "Reduce the area of radiative sky panels from 1500.0 m\u00b2 per MW to 1000.0 m\u00b2 per MW.",
+   "prediction": "The instruments will show a reduction in the cost of outdoor equipment, potentially improving the payback period, while the system should still handle extreme heat in Phoenix effectively.",
+   "design_before": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Decreases the radiative sky panel area to 1500.0 m\u00b2 per MW, making the design more cost-effective while still handling extreme heat in Phoenix.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 1500.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "design_after": {
+    "name": "SkyDryPhoenixMax",
+    "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+    "how_it_works": [
+     "Uses dry coolers to handle peak heat during the hottest hours.",
+     "Radiative sky panels cool the system during the night and early morning.",
+     "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+     "Dry coolers are oversized to handle the peak heat.",
+     "Radiative sky panels are optimized for high efficiency."
+    ],
+    "what_is_new": "Decreases the radiative sky panel area to 1000.0 m\u00b2 per MW, making the design more cost-effective while still handling extreme heat in Phoenix.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "Water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 6.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "dry_cooler",
+      "oversize": 2.0
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 1000.0
+     }
+    ],
+    "claimed_wue": null,
+    "claimed_pue": null
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 52.0,
+      "chip_limit_C": 60,
+      "margin_C": 20.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": true,
+     "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+     "hint": "",
+     "readings": {
+      "PUE": 1.085,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.106,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 227,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.244 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.244,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 5
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.099,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of dry_cooler; peak power rises from 0.23 to 0.233.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of dry_cooler",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.23,
+      "peak_power_with_failure": 0.233
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 362.8,
+      "required_minutes": 5,
+      "storage_hours": 6.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -12.2,
+      "outdoor_equipment": [
+       "dry_cooler",
+       "radiative_sky"
+      ],
+      "coolant": "Water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 12.7 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 1269,
+      "breakdown_m2_per_MW": {
+       "dry_cooler": 240,
+       "radiative_sky": 1000,
+       "storage_tank": 29
+      },
+      "land_100MW_hectares": 12.7,
+      "storage_tank_100MW_m3": 43000,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $756,000/MW more and saves $7,008/MW/year: payback 108 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1776000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 7008,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 107.9
+     }
+    }
+   ],
+   "kept": true,
+   "target_passed": false,
+   "broke": [],
+   "before": 9,
+   "after": 9,
+   "conclusion": "kept (overall better), but the target test still fails"
+  }
+ ],
+ "final": {
+  "design": {
+   "name": "SkyDryPhoenixMax",
+   "one_line": "Combines dry coolers and radiative sky panels for extreme heat rejection in Phoenix.",
+   "how_it_works": [
+    "Uses dry coolers to handle peak heat during the hottest hours.",
+    "Radiative sky panels cool the system during the night and early morning.",
+    "Scalable design to handle a 100 MW campus with large radiative sky panels.",
+    "Dry coolers are oversized to handle the peak heat.",
+    "Radiative sky panels are optimized for high efficiency."
+   ],
+   "what_is_new": "Decreases the radiative sky panel area to 1000.0 m\u00b2 per MW, making the design more cost-effective while still handling extreme heat in Phoenix.",
+   "chip_interface": "in_chip_microfluidic",
+   "coolant": "Water-glycol",
+   "fluorinated_fluid": false,
+   "supply_temp_C": 40.0,
+   "delta_T_C": 12.0,
+   "thermal_storage_hours": 6.0,
+   "trim": "chiller",
+   "heat_rejection": [
+    {
+     "method": "dry_cooler",
+     "oversize": 2.0
+    },
+    {
+     "method": "radiative_sky",
+     "area_m2_per_MW": 1000.0
+    }
+   ],
+   "claimed_wue": null,
+   "claimed_pue": null
+  },
+  "results": [
+   {
+    "id": "commissioning",
+    "name": "Commissioning at the design point",
+    "passed": true,
+    "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+    "hint": "",
+    "readings": {
+     "supply_C": 40.0,
+     "return_C": 52.0,
+     "chip_limit_C": 60,
+     "margin_C": 20.0,
+     "input_problems": 0
+    }
+   },
+   {
+    "id": "rack_density",
+    "name": "600 kW AI rack test",
+    "passed": true,
+    "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+    "hint": "",
+    "readings": {
+     "rack_kW_supported": 1000,
+     "target_kW": 600,
+     "technology_readiness": 4
+    }
+   },
+   {
+    "id": "full_year",
+    "name": "Full year in 8 climates",
+    "passed": true,
+    "why": "Zero water and PUE 1.085 at or below the zero-water baseline 1.095 across all climates.",
+    "hint": "",
+    "readings": {
+     "PUE": 1.085,
+     "baseline_PUE": 1.095,
+     "onsite_water_L_per_kWh": 0.0,
+     "cooling_water_L_per_kWh": 0.106,
+     "baseline_cooling_water": 0.118,
+     "chiller_hours": {
+      "Phoenix": 227,
+      "Dallas": 0,
+      "Ashburn": 0,
+      "Queretaro": 0,
+      "Santiago": 0,
+      "Singapore": 0,
+      "Dublin": 0,
+      "Hamina": 0
+     }
+    }
+   },
+   {
+    "id": "heat_wave",
+    "name": "Phoenix record heat wave (50C, 3 days)",
+    "passed": true,
+    "why": "Rides out a 50C heat wave with peak cooling power 0.244 (baseline 0.277).",
+    "hint": "",
+    "readings": {
+     "peak_air_C": 50.0,
+     "overheat_hours": 0,
+     "peak_cooling_power_per_MW_IT": 0.244,
+     "baseline_peak": 0.277,
+     "extra_chiller_hours": 5
+    }
+   },
+   {
+    "id": "humid",
+    "name": "Singapore humid heat",
+    "passed": true,
+    "why": "Works in Singapore at PUE 1.085 (baseline 1.099).",
+    "hint": "",
+    "readings": {
+     "PUE_singapore": 1.085,
+     "baseline_PUE_singapore": 1.099,
+     "water_L_per_kWh": 0.0,
+     "chiller_hours": 0,
+     "overheat_hours": 0
+    }
+   },
+   {
+    "id": "equipment_failure",
+    "name": "Equipment failure (lose 25% of main cooling)",
+    "passed": true,
+    "why": "Survives losing 25% of dry_cooler; peak power rises from 0.23 to 0.233.",
+    "hint": "",
+    "readings": {
+     "failed_part": "25% of dry_cooler",
+     "overheat_hours": 0,
+     "peak_power_normal": 0.23,
+     "peak_power_with_failure": 0.233
+    }
+   },
+   {
+    "id": "outage",
+    "name": "Cooling plant trip (ride-through)",
+    "passed": true,
+    "why": "Coolant and storage keep chips safe for 363 minutes after a cooling plant trip.",
+    "hint": "",
+    "readings": {
+     "ride_through_minutes": 362.8,
+     "required_minutes": 5,
+     "storage_hours": 6.0
+    }
+   },
+   {
+    "id": "freeze",
+    "name": "Winter freeze (coldest site)",
+    "passed": true,
+    "why": "No freezing risk at the coldest site.",
+    "hint": "",
+    "readings": {
+     "coldest_air_C": -12.2,
+     "outdoor_equipment": [
+      "dry_cooler",
+      "radiative_sky"
+     ],
+     "coolant": "Water-glycol"
+    }
+   },
+   {
+    "id": "scale_up",
+    "name": "Scale-up to a 100 MW campus",
+    "passed": true,
+    "why": "100 MW fits: about 12.7 hectares of outdoor equipment.",
+    "hint": "",
+    "readings": {
+     "outdoor_land_m2_per_MW": 1269,
+     "breakdown_m2_per_MW": {
+      "dry_cooler": 240,
+      "radiative_sky": 1000,
+      "storage_tank": 29
+     },
+     "land_100MW_hectares": 12.7,
+     "storage_tank_100MW_m3": 43000,
+     "boreholes_100MW": 0,
+     "fits_at": [
+      "phoenix",
+      "dallas",
+      "ashburn",
+      "queretaro",
+      "santiago",
+      "dublin",
+      "hamina"
+     ]
+    }
+   },
+   {
+    "id": "economics",
+    "name": "Cost and payback",
+    "passed": false,
+    "why": "Costs $756,000/MW more and saves $7,008/MW/year: payback 108 years.",
+    "hint": "Cut the most expensive part or improve PUE further.",
+    "readings": {
+     "capex_per_MW": 1776000.0,
+     "baseline_capex_per_MW": 1020000.0,
+     "energy_saving_per_MW_year": 7008,
+     "heat_sales_per_MW_year": 0,
+     "payback_years": 107.9
+    }
+   }
+  ]
+ }
+}

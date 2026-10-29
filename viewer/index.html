@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooling Lab</title>
+<style>
+  :root {
+    --glass: rgba(16, 22, 30, 0.72); --glass-strong: rgba(14, 19, 26, 0.9); --line: rgba(255,255,255,0.12);
+    --text: #f3f5f7; --muted: #a9b4bf; --soft: #d5dce3;
+    --pass: #4fd18b; --fail: #ff6b5e; --warn: #ffbf5a; --accent: #6cc4ff; --ink: #06131f;
+    --cold: #7fa3bd; --hot: #b9806f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #0d1218; color: var(--text); overflow: hidden;
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  #scene { position: fixed; inset: 0; }
+  .glass { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  [hidden] { display: none !important; }
+
+  /* top bar */
+  #top { position: fixed; top: 14px; left: 14px; right: 14px; height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 10px 0 18px; }
+  .brand { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand b { font-size: 15px; }
+  .brand span { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seg { margin: 0 auto; display: flex; background: rgba(255,255,255,.06); border-radius: 999px; padding: 4px; }
+  .seg button { padding: 7px 16px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 13px; }
+  .seg button.on { background: var(--accent); color: var(--ink); }
+  .tools { display: flex; gap: 6px; }
+  .tool { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--soft); }
+  .tool.on { border-color: var(--accent); color: var(--accent); }
+
+  /* chapters (left) */
+  #chapters { position: fixed; left: 14px; top: 84px; width: 230px; padding: 10px; }
+  .chap { display: flex; gap: 12px; padding: 10px; border-radius: 12px; cursor: pointer; align-items: flex-start; }
+  .chap:hover { background: rgba(255,255,255,.04); }
+  .chap .n { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); flex: none; }
+  .chap b { display: block; font-size: 13.5px; }
+  .chap small { color: var(--muted); font-size: 12px; }
+  .chap.done .n { background: rgba(79,209,139,.15); color: var(--pass); border-color: rgba(79,209,139,.4); }
+  .chap.on { background: rgba(108,196,255,.12); }
+  .chap.on .n { background: var(--accent); color: var(--ink); border-color: transparent; }
+  .chap .sub { margin-top: 4px; color: var(--accent); font-size: 12px; }
+
+  /* key numbers (right) */
+  #numbers { position: fixed; right: 14px; top: 84px; width: 270px; padding: 16px; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); }
+  .stat { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .stat:last-child { border-bottom: 0; padding-bottom: 0; }
+  .stat .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .v small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 3px; }
+  .stat .l { color: var(--soft); font-size: 12.5px; }
+  .stat .c { color: var(--muted); font-size: 12px; }
+  .good { color: var(--pass); } .bad { color: var(--fail); } .warn { color: var(--warn); }
+  .detailsbtn { margin-top: 12px; width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--soft); font-size: 12.5px; }
+
+  /* narration (bottom) */
+  #story { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: min(820px, calc(100% - 560px)); min-width: 520px; padding: 18px 20px 14px; }
+  #story .title { font-size: 21px; font-weight: 700; margin: 4px 0 6px; line-height: 1.25; }
+  #story .body { color: var(--soft); font-size: 14.5px; }
+  #story .why { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  #story .why b { color: var(--soft); }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-left: 8px; vertical-align: 3px; }
+  .pill.pass { background: rgba(79,209,139,.18); color: var(--pass); }
+  .pill.fail { background: rgba(255,107,94,.18); color: var(--fail); }
+  .pill.info { background: rgba(108,196,255,.16); color: var(--accent); }
+  .ctl { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .btn { height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--text); background: rgba(255,255,255,.05); font-size: 13px; }
+  .btn.primary { background: var(--accent); color: var(--ink); border: 0; font-weight: 700; }
+  .bar { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.12); position: relative; cursor: pointer; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--accent); }
+  .count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+  /* legend */
+  #legend { position: fixed; left: 14px; bottom: 14px; width: 230px; padding: 12px 14px; font-size: 12px; color: var(--soft); }
+  #legend .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  #legend i { width: 22px; height: 5px; border-radius: 3px; display: inline-block; }
+
+  /* details drawer */
+  #drawer { position: fixed; right: 14px; top: 84px; bottom: 14px; width: 380px; padding: 18px; overflow-y: auto; background: var(--glass-strong); }
+  #drawer h3 { font-size: 16px; margin: 4px 0 12px; }
+  .trow { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; border: 1px solid var(--line); color: var(--muted); }
+  .dot.pass { color: var(--pass); border-color: rgba(79,209,139,.5); background: rgba(79,209,139,.12); }
+  .dot.fail { color: var(--fail); border-color: rgba(255,107,94,.5); background: rgba(255,107,94,.12); }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 13px; border-bottom: 1px dashed var(--line); }
+  .kv span:last-child { text-align: right; color: var(--soft); }
+
+  /* live panel */
+  #live { position: fixed; right: 14px; top: 84px; width: 330px; padding: 18px; max-height: calc(100% - 100px); overflow-y: auto; }
+  #live select { width: 100%; margin: 8px 0 14px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.07); color: var(--text); border: 1px solid var(--line); font: inherit; }
+  .wx { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.05); }
+  .wx .t { font-size: 34px; font-weight: 700; line-height: 1; }
+  .wx .s { color: var(--soft); font-size: 13px; }
+  .status { margin: 14px 0 6px; font-size: 17px; font-weight: 700; }
+  .meter { margin: 10px 0; }
+  .meter .top { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); }
+  .meter .track { height: 8px; border-radius: 8px; background: rgba(255,255,255,.1); margin-top: 5px; overflow: hidden; display: flex; }
+  .meter .track i { display: block; height: 100%; }
+  .note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  #liveintro { position: fixed; left: 14px; top: 84px; width: 300px; padding: 16px; font-size: 13px; color: var(--soft); }
+  #liveintro b { color: var(--text); }
+
+  /* labels in 3D */
+  .lbl { padding: 5px 10px; border-radius: 999px; background: rgba(14,19,26,.82); border: 1px solid var(--line); font-size: 12px; color: var(--text); white-space: nowrap; font-weight: 600; }
+  .lbl em { font-style: normal; color: var(--muted); font-weight: 500; }
+  .lbl.alert { border-color: rgba(255,107,94,.8); color: #ffd6d1; background: rgba(60,16,12,.85); }
+  .lbl.changed { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(108,196,255,.25); }
+  .lbl .tag { margin-left: 6px; font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 800; }
+  body.blueprint .lbl { background: rgba(8,30,60,.88); border-color: rgba(124,196,255,.4); }
+
+  /* intro */
+  #intro { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(6,10,14,.55); backdrop-filter: blur(4px); z-index: 10; padding: 20px; }
+  #intro .card { width: min(720px, 100%); padding: 30px 32px; border-radius: 20px; background: var(--glass-strong); border: 1px solid var(--line); }
+  #intro h1 { font-size: 28px; line-height: 1.2; margin: 6px 0 10px; }
+  #intro p { color: var(--soft); font-size: 15px; }
+  .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+  .steps3 div { padding: 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 13px; color: var(--soft); }
+  .steps3 b { display: block; color: var(--text); font-size: 14px; margin: 4px 0; }
+  .steps3 .ic { font-size: 22px; }
+  .introbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .introbtns .btn { height: 44px; padding: 0 20px; font-size: 14px; }
+  .tiny { margin-top: 14px; color: var(--muted); font-size: 12px; }
+
+  #msg { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); }
+  #msg code { color: var(--text); }
+  #flag { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); padding: 3px 10px; border-radius: 999px; }
+
+  body.clean #top, body.clean #chapters, body.clean #numbers, body.clean #story, body.clean #legend, body.clean #flag, body.clean #live, body.clean #liveintro, body.clean #drawer, body.clean #intro { display: none !important; }
+  @media (max-width: 1180px) {
+    #chapters, #legend { display: none; }
+    #story { width: calc(100% - 320px); min-width: 0; left: 14px; transform: none; }
+  }
+  @media (max-width: 760px) {
+    #numbers, #live, #liveintro, .tools { display: none; }
+    #story { width: calc(100% - 28px); }
+    .steps3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="msg">Loading…</div>
+
+<header class="glass" id="top" hidden>
+  <div class="brand"><b>Cooling Lab · AI inventor</b><span id="subtitle"></span></div>
+  <div class="seg"><button id="m-story" class="on">Story</button><button id="m-live">Live weather</button></div>
+  <div class="tools">
+    <button class="tool on" id="t-labels" title="Show labels on the 3D model">Labels</button>
+    <button class="tool" id="t-roof" title="Show the building roof">Roof</button>
+    <button class="tool" id="t-help" title="What am I looking at?">?</button>
+  </div>
+</header>
+
+<nav class="glass" id="chapters" hidden></nav>
+<aside class="glass" id="numbers" hidden></aside>
+<aside class="glass" id="drawer" hidden></aside>
+<section class="glass" id="story" hidden>
+  <div class="eyebrow" id="s-eyebrow"></div>
+  <div class="title" id="s-title"></div>
+  <div class="body" id="s-body"></div>
+  <div class="why" id="s-why"></div>
+  <div class="ctl">
+    <button class="btn" id="prev" title="Back (←)">‹</button>
+    <button class="btn primary" id="play" title="Play / pause (space)">▶ Play</button>
+    <button class="btn" id="next" title="Next (→)">›</button>
+    <div class="bar" id="bar"><i id="barfill"></i></div>
+    <span class="count" id="count"></span>
+    <button class="btn" id="speed" title="Speed">1×</button>
+  </div>
+</section>
+<div class="glass" id="legend" hidden>
+  <div class="eyebrow">How to read it</div>
+  <div class="row"><i style="background:var(--cold)"></i>Cool liquid going to the servers</div>
+  <div class="row"><i style="background:var(--hot)"></i>Warm liquid coming back</div>
+  <div class="row"><i style="background:var(--accent);height:10px;width:10px;border-radius:50%"></i>Part the AI just changed</div>
+  <div class="row"><i style="background:var(--fail);height:10px;width:10px;border-radius:50%"></i>Problem or failure</div>
+  <div class="row" style="color:var(--muted)">Drag to rotate · scroll to zoom</div>
+</div>
+
+<aside class="glass" id="liveintro" hidden>
+  <div class="eyebrow">Live weather</div>
+  <p style="margin-top:8px">This shows the AI's <b>final design</b> working in <b>today's real weather</b>. Pick a city: the sky, fans, backup chiller and storage tank react to the current temperature and humidity.</p>
+  <p class="note">Weather from Open-Meteo, refreshed every 10 minutes. The cooling numbers come from the same simplified model used in the lab.</p>
+</aside>
+<aside class="glass" id="live" hidden>
+  <div class="eyebrow">City</div>
+  <select id="city"></select>
+  <div class="wx" id="wx"></div>
+  <div class="status" id="lstatus"></div>
+  <div id="lmeters"></div>
+  <div class="note" id="lnote"></div>
+</aside>
+
+<div id="intro" hidden>
+  <div class="card">
+    <div class="eyebrow">Cooling Lab · a college AI project</div>
+    <h1>Watch an AI try to invent a data center cooling system that uses no water</h1>
+    <p>Data centers that run AI get very hot. Many cool down by evaporating huge amounts of water, and towns are pushing back. This AI studied real cooling systems, sketched new ideas, and tested the best one in a <b>virtual 1 MW data center</b>.</p>
+    <div class="steps3">
+      <div><span class="ic">📚</span><b>1 · Learn</b>It reads what exists today and what failed in its earlier attempts.</div>
+      <div><span class="ic">📝</span><b>2 · Sketch</b>It thinks on paper like an inventor and picks one idea.</div>
+      <div><span class="ic">🧪</span><b>3 · Test & fix</b>It builds the idea, runs 10 tough tests, and fixes what fails, one change at a time.</div>
+    </div>
+    <div class="introbtns">
+      <button class="btn primary" id="go-story">▶ Watch the story</button>
+      <button class="btn" id="go-live">☀️ See it in today's weather</button>
+    </div>
+    <div class="tiny" id="intro-note">Simulation only: the physics is simplified, so results are ideas to investigate, not proven inventions.</div>
+  </div>
+</div>
+<div id="flag" class="glass" hidden></div>
+
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

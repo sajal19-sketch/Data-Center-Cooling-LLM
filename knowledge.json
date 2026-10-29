@@ -1,0 +1,353 @@
+{
+  "about": "Knowledge base for Cooling Lab. Collected Oct 2026 from the sources listed, covering 2011-2027. Numbers are what those sources report; check them before quoting.",
+  "key_facts": [
+    {
+      "fact": "WUE (water usage effectiveness) is litres of water used per kWh of IT energy. Created by The Green Grid in 2011; measured per ISO/IEC 30134-9.",
+      "source": "https://en.wikipedia.org/wiki/Water_usage_effectiveness"
+    },
+    {
+      "fact": "Air cooling can reach 0 L/kWh water; evaporative cooling can reach up to about 2.5 L/kWh. Evaporative lowers PUE (energy) but raises WUE (water); air does the opposite.",
+      "source": "https://en.wikipedia.org/wiki/Water_usage_effectiveness"
+    },
+    {
+      "fact": "Equinix 2025: 0.91 L/kWh global average WUE, 1.41 L/kWh at evaporative-cooled sites. Facebook Prineville reported 0.22 L/kWh in 2012.",
+      "source": "https://en.wikipedia.org/wiki/Water_usage_effectiveness"
+    },
+    {
+      "fact": "US data centers directly consumed 17.4 billion gallons in 2023 (EPA), projected 38-73 billion gallons by 2028.",
+      "source": "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/"
+    },
+    {
+      "fact": "Across 472 large US data centers, operational water use is about 300 billion litres/year, and roughly three-quarters of it is indirect water used to generate their electricity, not on-site cooling.",
+      "source": "https://salatainstitute.harvard.edu/study-maps-water-footprint-of-ai-data-centers/"
+    },
+    {
+      "fact": "A typical 1 MW data center with traditional cooling uses more than 6.8 million gallons of water per year.",
+      "source": "https://www.arup.com/insights/how-can-we-cut-water-consumption-in-data-centres/"
+    },
+    {
+      "fact": "75 US data center projects worth about $130 billion were blocked or delayed in Jan-Mar 2026, with electricity costs and cooling water among the main reasons cited.",
+      "source": "https://www.wsls.com/news/2026/07/10/130b-in-ai-data-centers-has-been-blocked-or-delayed-this-year-heres-what-you-need-to-know/"
+    },
+    {
+      "fact": "AI rack power: Blackwell B200 racks about 120 kW; Nvidia's Kyber NVL576 rack (expected 2H 2027) up to 600 kW; megawatt racks discussed for later.",
+      "source": "https://www.techradar.com/pro/megawatt-class-ai-server-racks-may-well-become-the-norm-before-2030-as-nvidia-displays-600kw-kyber-rack-design"
+    }
+  ],
+  "water_conflicts": [
+    {
+      "place": "The Dalles, Oregon",
+      "what": "Google data centers used 355 million gallons in 2021, about a quarter of the city's water use.",
+      "source": "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/"
+    },
+    {
+      "place": "Fayette County, Georgia",
+      "what": "QTS campus used over 29 million gallons through meters the county didn't know about or bill; residents reported low water pressure (QTS denies causing it).",
+      "source": "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/"
+    },
+    {
+      "place": "Newton County, Georgia",
+      "what": "Families near a Meta data center reported disrupted wells and sediment; Meta says a study found no link.",
+      "source": "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/"
+    },
+    {
+      "place": "Cedar Rapids, Iowa",
+      "what": "Officials found 40 unpermitted wells at a QTS site in 2025.",
+      "source": "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/"
+    },
+    {
+      "place": "South Carolina",
+      "what": "Conservation groups opposed a Google permit to draw 1.5 million gallons per day.",
+      "source": "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/"
+    },
+    {
+      "place": "Utah",
+      "what": "Nearly 3,900 protests against a water-rights application to move irrigation water to a data center.",
+      "source": "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/"
+    },
+    {
+      "place": "Texas",
+      "what": "A study projected Texas data centers could use up to 399 billion gallons by 2030.",
+      "source": "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/"
+    }
+  ],
+  "technologies": [
+    {
+      "id": "crac_air",
+      "name": "Room air cooling (CRAC/CRAH with chillers)",
+      "how": "Air handlers blow cold air through server rooms; heat goes to chillers and then outdoors.",
+      "water": "Low on-site if chillers use dry coolers; high if they use cooling towers.",
+      "energy": "Poor efficiency; fans and chillers use a lot of power.",
+      "limits": "Can't move enough air for modern AI racks (well over 100 kW).",
+      "status": "Mature, legacy.",
+      "source": "https://www.datacenterknowledge.com/cooling/data-center-cooling-methods-costs-vs-efficiency-vs-sustainability"
+    },
+    {
+      "id": "evaporative",
+      "name": "Evaporative cooling / cooling towers",
+      "how": "Water evaporates to remove heat. Can cool to near the outdoor wet-bulb temperature.",
+      "water": "High: about 1.4-2.5 L/kWh. Large sites can use millions of gallons per day.",
+      "energy": "Very energy-efficient; cheap to install and run.",
+      "limits": "Drinks local water exactly where and when water is scarcest (hot, dry summers).",
+      "status": "Mature, very common. Main cause of local water conflicts.",
+      "source": "https://www.datacenterknowledge.com/cooling/data-center-cooling-methods-costs-vs-efficiency-vs-sustainability"
+    },
+    {
+      "id": "dry_cooler",
+      "name": "Dry coolers / air-side economisers",
+      "how": "Coolant passes through finned radiators with fans, like a car radiator. No water evaporated.",
+      "water": "Near zero.",
+      "energy": "Fine in cool weather. In heat, coolant can't get colder than outdoor air plus a few degrees, so chillers must help.",
+      "limits": "Weak on hot days; needs big area and many fans.",
+      "status": "Mature.",
+      "source": "general engineering knowledge"
+    },
+    {
+      "id": "direct_to_chip",
+      "name": "Direct-to-chip liquid cooling (cold plates)",
+      "how": "Liquid flows through metal plates on the hottest chips.",
+      "water": "No evaporation at the rack, but the heat still has to be rejected outdoors by dry coolers or towers. Total water depends on that step.",
+      "energy": "Very efficient; allows warm coolant, so more free-cooling hours.",
+      "limits": "About $650,000 per MW; leak risk; harder server upgrades. Other components may still need air.",
+      "status": "Mainstream for AI.",
+      "source": "https://www.datacenterknowledge.com/cooling/data-center-cooling-methods-costs-vs-efficiency-vs-sustainability"
+    },
+    {
+      "id": "immersion_single",
+      "name": "Single-phase immersion",
+      "how": "Servers sit in tanks of non-conductive oil that is pumped through heat exchangers.",
+      "water": "None at the tank; again depends on outdoor heat rejection.",
+      "energy": "Efficient; no server fans.",
+      "limits": "About $1M per MW, prohibitive around 100 MW scale; heavy tanks; servicing is messy.",
+      "status": "Niche, growing. Uses mineral or plant oils, so not hit by PFAS rules.",
+      "source": "https://www.datacenterdynamics.com/en/news/two-phase-cooling-will-be-hit-by-epa-rules-and-3ms-exit-from-pfas-forever-chemicals"
+    },
+    {
+      "id": "immersion_two_phase",
+      "name": "Two-phase immersion",
+      "how": "Servers in a fluid that boils on the chips; vapour condenses on a coil and drips back.",
+      "water": "None at the tank.",
+      "energy": "Highest heat-removal capacity.",
+      "limits": "Most expensive. Main fluids (3M Novec, Fluorinert) are PFAS 'forever chemicals'; 3M exited PFAS by 2025, and some replacements are also PFAS.",
+      "status": "Niche, regulatory risk.",
+      "source": "https://www.datacenterdynamics.com/en/news/two-phase-cooling-will-be-hit-by-epa-rules-and-3ms-exit-from-pfas-forever-chemicals"
+    },
+    {
+      "id": "closed_loop_zero_water",
+      "name": "Microsoft zero-water closed-loop design",
+      "how": "Chip-level liquid cooling in a closed loop filled once at construction; heat rejected by economising chillers using warmer water.",
+      "water": "Near-zero WUE; about 125 million litres/year saved per facility.",
+      "energy": "Microsoft describes a 'nominal increase' in energy vs evaporative.",
+      "limits": "Uses more electricity on hot days; Microsoft's fleet WUE was 0.30 L/kWh before this.",
+      "status": "All new Microsoft designs since Aug 2024; pilots in Phoenix AZ and Mt. Pleasant WI.",
+      "source": "https://datacentremagazine.com/articles/microsoft-unveils-zero-water-cooling-for-ai-data-centres"
+    },
+    {
+      "id": "seawater_underwater",
+      "name": "Seawater / underwater data centers",
+      "how": "Sea or lake water cools the loop through heat exchangers; Project Natick sank a sealed nitrogen-filled pod on the seabed.",
+      "water": "No fresh water consumed, but large withdrawal and warm discharge into the sea.",
+      "energy": "Efficient thanks to cold, stable water.",
+      "limits": "Natick: 6 of 864 servers failed underwater vs 8 on land over the same time, but Microsoft won't build more. Servicing impossible without lifting; marine permits; thermal pollution.",
+      "status": "Natick ran 2018-2020 and was ended.",
+      "source": "https://inspenet.com/en/news/data-center-submarine-microsoft-fin/"
+    },
+    {
+      "id": "heat_reuse",
+      "name": "Waste heat reuse (district heating)",
+      "how": "Heat pumps lift data center waste heat to 70-75 C and feed a city heating network.",
+      "water": "Neutral; it reduces heat that must be rejected elsewhere when there is demand.",
+      "energy": "Heat pumps need electricity, but replace other heating.",
+      "limits": "Only works where there is nearby heat demand, mostly in winter.",
+      "status": "Real: Meta Odense heats over 12,000 homes with about 45 MW of ammonia heat pumps.",
+      "source": "https://www.ramboll.com/projects/energy/meta-surplus-heat-to-district-heating"
+    }
+  ],
+  "prototypes": [
+    {
+      "id": "in_chip_microfluidics",
+      "name": "In-chip microfluidic cooling (Microsoft + Corintis)",
+      "how": "Coolant flows through micron-scale channels etched into the silicon, shaped like leaf veins around hotspots.",
+      "results": "Up to 3x the heat removal of cold plates and up to 65% lower peak temperature rise in prototype tests. Could allow warmer coolant and more free cooling.",
+      "open_problems": "Manufacturing yield, cost, leaks near the die, no standards, years before chip makers ship it.",
+      "source": "https://www.datacenterfrontier.com/cooling/article/55326929/microsofts-in-chip-microfluidics-technology-resets-the-limits-of-ai-cooling"
+    },
+    {
+      "id": "radiative_sky",
+      "name": "Radiative sky cooling panels",
+      "how": "Panels emit infrared through the 8-13 micrometre atmospheric window to the cold sky while reflecting sunlight, cooling a water-glycol loop below air temperature without power.",
+      "results": "Prototype gave about 40 W/m2 of cooling and stayed 4.9 C below air in direct sunlight.",
+      "open_problems": "Very low power per area, so a full data center needs land next to it, not just a roof. Weaker under humidity and clouds. Best as a helper for other systems.",
+      "source": "https://www.datacenterdynamics.com/en/analysis/a-new-cooling-frontier/"
+    },
+    {
+      "id": "orbital",
+      "name": "Data centers in orbit (Google Suncatcher, Starcloud)",
+      "how": "Solar-powered satellites with AI chips; heat leaves only by radiating from panels into space.",
+      "results": "Google plans two prototype satellites by early 2027 as a go/no-go test.",
+      "open_problems": "Radiator mass vs area, launch cost, radiation, latency, no repairs.",
+      "source": "https://www.datacenterfrontier.com/site-selection/article/55328204/when-the-cloud-leaves-earth-google-and-nvidia-test-space-data-centers-for-the-orbital-ai-era"
+    },
+    {
+      "id": "two_phase_d2c",
+      "name": "Waterless two-phase direct-to-chip (e.g. ZutaCore)",
+      "how": "A fluid boils inside the cold plate on the chip, carrying heat away as vapour, then condenses elsewhere. No water in the server.",
+      "results": "75+ deployments and $100M raised in 2026; targeting processors above 4,000 W.",
+      "open_problems": "Fluid choice (some two-phase fluids are PFAS); heat still has to be rejected outdoors.",
+      "source": "https://storagereview.com/news/zutacore-raises-100m-series-c-to-scale-waterless-two-phase-cooling-for-ai-data-centers"
+    },
+    {
+      "id": "adsorption_chiller",
+      "name": "Waste-heat-driven adsorption chillers",
+      "how": "Hot coolant from the chips heats an adsorbent material that drives a cooling cycle, making cold water with very little electricity.",
+      "results": "CoolMUC-2 (2017): about 6 kW of electricity to remove about 95 kW of heat and make over 50 kW of cold water.",
+      "open_problems": "Needs hot coolant (warm-water cooling), large heavy units, and the driving heat must still be rejected.",
+      "source": "https://research.ibm.com/publications/coolmuc-2-a-supercomputing-cluster-with-heat-recovery-for-adsorption-cooling"
+    },
+    {
+      "id": "pcm_storage",
+      "name": "Phase-change material (wax) thermal storage",
+      "how": "Wax or salts melt to soak up heat during peaks and refreeze when it's cooler, shifting cooling load in time.",
+      "results": "Research stage (e.g. thermal time shifting studies); few large deployments.",
+      "open_problems": "Storage size, slow heat transfer into the material, and cost at 100+ MW.",
+      "source": "https://deepblue.lib.umich.edu/items/1dd0c323-a798-45b7-9f29-b0e3d65fa7dc"
+    }
+  ],
+  "why_ideas_fail": [
+    "Saving water on-site by adding chillers raises electricity use, and power plants use water too, so total water can go UP.",
+    "Dry cooling fails in the hottest hours, which are exactly when water is scarcest and the grid is most stressed.",
+    "Low-water options (immersion, two-phase) cost far more per MW or face PFAS regulation.",
+    "Passive options (radiative sky, ground loops) give far too little cooling per square metre for 100+ MW sites.",
+    "Heat reuse needs customers nearby, and nobody needs heat in a desert summer.",
+    "Ocean and underwater designs move the problem to marine permits, warm discharge, and servicing.",
+    "Rack power is rising toward 600 kW and beyond, so any idea must handle extreme density.",
+    "Operators avoid unproven cooling; any new idea must fail safe and be serviceable."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Water_usage_effectiveness",
+    "https://fortune.com/2026/05/13/data-center-georgia-arizona-water-wars/",
+    "https://salatainstitute.harvard.edu/study-maps-water-footprint-of-ai-data-centers/",
+    "https://www.arup.com/insights/how-can-we-cut-water-consumption-in-data-centres/",
+    "https://www.wsls.com/news/2026/07/10/130b-in-ai-data-centers-has-been-blocked-or-delayed-this-year-heres-what-you-need-to-know/",
+    "https://www.techradar.com/pro/megawatt-class-ai-server-racks-may-well-become-the-norm-before-2030-as-nvidia-displays-600kw-kyber-rack-design",
+    "https://www.datacenterknowledge.com/cooling/data-center-cooling-methods-costs-vs-efficiency-vs-sustainability",
+    "https://www.datacenterdynamics.com/en/news/two-phase-cooling-will-be-hit-by-epa-rules-and-3ms-exit-from-pfas-forever-chemicals",
+    "https://datacentremagazine.com/articles/microsoft-unveils-zero-water-cooling-for-ai-data-centres",
+    "https://www.datacenterfrontier.com/cooling/article/55326929/microsofts-in-chip-microfluidics-technology-resets-the-limits-of-ai-cooling",
+    "https://www.datacenterdynamics.com/en/analysis/a-new-cooling-frontier/",
+    "https://inspenet.com/en/news/data-center-submarine-microsoft-fin/",
+    "https://www.datacenterfrontier.com/site-selection/article/55328204/when-the-cloud-leaves-earth-google-and-nvidia-test-space-data-centers-for-the-orbital-ai-era",
+    "https://www.ramboll.com/projects/energy/meta-surplus-heat-to-district-heating",
+    "https://www.datacenterdynamics.com/news/googles-finland-data-center-pioneers-new-seawater-cooling/",
+    "https://www.electronics-cooling.com/2019/09/ashrae-technical-committee-9-9-mission-critical-facilities-data-centers-technology-spaces-and-electronic-equipment",
+    "https://www.datacenterknowledge.com/green-materials/google-recycling-water-for-atlanta-data-center",
+    "https://fortune.com/2016/09/28/facebook-data-center-lulea-sweden",
+    "https://blog.google/topics/environment/deepmind-ai-reduces-energy-used-for/",
+    "https://www.datacenterdynamics.com/en/analysis/data-mining-lefdal-mine-datacenter/",
+    "https://research.ibm.com/publications/coolmuc-2-a-supercomputing-cluster-with-heat-recovery-for-adsorption-cooling",
+    "https://datacentremagazine.com/articles/swimming-pool-heated-by-data-centre-to-reduce-energy-bills",
+    "https://blogs.nvidia.com/blog/blackwell-platform-water-efficiency-liquid-cooling-data-centers/",
+    "https://storagereview.com/news/zutacore-raises-100m-series-c-to-scale-waterless-two-phase-cooling-for-ai-data-centers",
+    "https://deepblue.lib.umich.edu/items/1dd0c323-a798-45b7-9f29-b0e3d65fa7dc"
+  ],
+  "timeline": [
+    {
+      "year": "2011",
+      "event": "Google Hamina, Finland reuses an old paper mill's seawater tunnel. Seawater cools water-to-water through titanium-plate heat exchangers, and warm return water is mixed with fresh seawater before going back. No drinking water used for cooling.",
+      "lesson": "Cold sea water works, but needs corrosion-proof parts, heavy filtering and a good coastal site.",
+      "source": "https://www.datacenterdynamics.com/news/googles-finland-data-center-pioneers-new-seawater-cooling/"
+    },
+    {
+      "year": "2011-2015",
+      "event": "ASHRAE widened allowed server inlet temperatures (A1 up to 32C, A2 up to 35C, later A3/A4) and added liquid-cooling classes W1-W5; the 2015 edition allowed humidity as low as 8%.",
+      "lesson": "Letting equipment run warmer is one of the cheapest ways to get more free-cooling hours.",
+      "source": "https://www.electronics-cooling.com/2019/09/ashrae-technical-committee-9-9-mission-critical-facilities-data-centers-technology-spaces-and-electronic-equipment"
+    },
+    {
+      "year": "2012",
+      "event": "Google Douglas County, Georgia cools with recycled wastewater: it funded a plant that takes about 30% of the local authority's treated water for its cooling towers, then cleans leftover water before release to the river.",
+      "lesson": "Non-drinking water can replace fresh water, but towers still evaporate it.",
+      "source": "https://www.datacenterknowledge.com/green-materials/google-recycling-water-for-atlanta-data-center"
+    },
+    {
+      "year": "2013",
+      "event": "Facebook (Meta) Lulea, Sweden opens near the Arctic Circle, cooled by outside air and powered by hydro; Facebook said it uses almost 40% less power than traditional facilities.",
+      "lesson": "Site choice in a cold climate beats clever hardware, but most demand is not in the Arctic.",
+      "source": "https://fortune.com/2016/09/28/facebook-data-center-lulea-sweden"
+    },
+    {
+      "year": "2016",
+      "event": "Google and DeepMind use neural networks trained on sensor data to tune cooling: 40% less cooling energy, 15% lower PUE overhead.",
+      "lesson": "Smart control of existing equipment gives big savings without new hardware.",
+      "source": "https://blog.google/topics/environment/deepmind-ai-reduces-energy-used-for/"
+    },
+    {
+      "year": "2017",
+      "event": "Lefdal Mine, Norway: data center inside a mine, cooled by water from a 500 m deep fjord through 7.5 MW heat-exchanger modules. No evaporative cooling, WUE close to zero, PUE guaranteed 1.15, direct liquid cooling up to 300 kW per rack.",
+      "lesson": "Deep cold water bodies give near-zero water and high density; very site-specific.",
+      "source": "https://www.datacenterdynamics.com/en/analysis/data-mining-lefdal-mine-datacenter/"
+    },
+    {
+      "year": "2017",
+      "event": "CoolMUC-2 supercomputer (Germany) uses hot-water direct liquid cooling, and its waste heat drives adsorption chillers: about 6 kW of electricity removes about 95 kW of heat and makes over 50 kW of cold water, at least twice as efficient as mechanical chillers.",
+      "lesson": "Hot coolant can power its own cooling for the parts that still need cold water.",
+      "source": "https://research.ibm.com/publications/coolmuc-2-a-supercomputing-cluster-with-heat-recovery-for-adsorption-cooling"
+    },
+    {
+      "year": "2018-2020",
+      "event": "Microsoft Project Natick: sealed nitrogen-filled pod on the seabed for about 2 years; 6 of 864 servers failed vs 8 on land. Microsoft chose not to build more.",
+      "lesson": "Good reliability is not enough if servicing and permits are hard.",
+      "source": "https://inspenet.com/en/news/data-center-submarine-microsoft-fin/"
+    },
+    {
+      "year": "2019",
+      "event": "Meta Odense, Denmark starts sending waste heat through about 45 MW of ammonia heat pumps into district heating; over 12,000 homes heated by 2023.",
+      "lesson": "Heat reuse works at scale where there is a heating network and cold winters.",
+      "source": "https://www.ramboll.com/projects/energy/meta-surplus-heat-to-district-heating"
+    },
+    {
+      "year": "2023",
+      "event": "Deep Green puts a small oil-immersion data center at Exmouth Leisure Centre, UK; its heat warms the public pool through a heat exchanger.",
+      "lesson": "Small 'digital boilers' can place compute where heat is needed all year.",
+      "source": "https://datacentremagazine.com/articles/swimming-pool-heated-by-data-centre-to-reduce-energy-bills"
+    },
+    {
+      "year": "2024",
+      "event": "Nvidia GB200 NVL72: 120 kW racks with direct-to-chip liquid cooling designed to run on warmer facility water, reducing or removing chillers; Nvidia claims 300x better water efficiency than air-cooled (baseline not defined).",
+      "lesson": "Liquid cooling became the default for AI, so the new question is how to reject its heat outdoors.",
+      "source": "https://blogs.nvidia.com/blog/blackwell-platform-water-efficiency-liquid-cooling-data-centers/"
+    },
+    {
+      "year": "2024",
+      "event": "Microsoft makes zero-water closed-loop cooling standard for all new designs (pilots in Phoenix and Wisconsin), accepting a small energy increase.",
+      "lesson": "Zero water is possible today; the trade-off is energy on hot days.",
+      "source": "https://datacentremagazine.com/articles/microsoft-unveils-zero-water-cooling-for-ai-data-centres"
+    },
+    {
+      "year": "2025",
+      "event": "Microsoft and Corintis test in-chip microfluidic cooling: up to 3x heat removal and 65% lower peak temperature rise vs cold plates. Google announces Project Suncatcher (orbital AI data centers).",
+      "lesson": "Cooling is moving into the chip itself; hotter coolant becomes possible.",
+      "source": "https://www.datacenterfrontier.com/cooling/article/55326929/microsofts-in-chip-microfluidics-technology-resets-the-limits-of-ai-cooling"
+    },
+    {
+      "year": "2026",
+      "event": "ZutaCore raises $100M for waterless two-phase direct-to-chip cooling, with 75+ deployments and a target of processors above 4,000 W. In Q1, 75 US data center projects worth about $130B are blocked or delayed.",
+      "lesson": "Waterless high-density cooling is attracting money; local opposition makes water a deal-breaker.",
+      "source": "https://storagereview.com/news/zutacore-raises-100m-series-c-to-scale-waterless-two-phase-cooling-for-ai-data-centers"
+    },
+    {
+      "year": "2027 (planned)",
+      "event": "Nvidia Kyber NVL576 racks up to 600 kW; Google's first Suncatcher test satellites by early 2027.",
+      "lesson": "Any new idea must handle 5x today's rack heat.",
+      "source": "https://www.techradar.com/pro/megawatt-class-ai-server-racks-may-well-become-the-norm-before-2030-as-nvidia-displays-600kw-kyber-rack-design"
+    }
+  ],
+  "what_worked": [
+    "Running equipment warmer (wider ASHRAE ranges, warm-water liquid cooling) to get more free-cooling hours.",
+    "Choosing cold sites or cold water bodies (Lulea, Hamina, Lefdal), where near-zero water is easy.",
+    "AI control of existing cooling plants (about 40% less cooling energy at Google).",
+    "Replacing drinking water with recycled wastewater or seawater.",
+    "Selling waste heat where there is demand (Odense district heating, Exmouth pool).",
+    "Using hot coolant to drive its own cooling (adsorption chillers at CoolMUC-2)."
+  ]
+}

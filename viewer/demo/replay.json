@@ -1,0 +1,3217 @@
+{
+ "version": 1,
+ "created": "2026-10-26T10:30",
+ "model": "qwen2.5:7b",
+ "mock": true,
+ "study": {
+  "past_designs": 8,
+  "best_past": [
+   "CoolTide-29: in_chip_microfluidic, adiabatic_dry, radiative_sky, dry_cooler, storage 4.0 h, backup evaporative, supply 50.0C -> physics 84.8, PUE 1.088, score 83.8",
+   "HeatBank-12: in_chip_microfluidic, adiabatic_dry, evaporative, ground_loop, storage 12.0 h, backup evaporative, supply 35.0C -> physics 82.5, PUE 1.088, score 78.0",
+   "CoolTide-80: single_phase_immersion, dry_cooler, ground_loop, storage 0.0 h, backup chiller, supply 45.0C -> physics 75.8, PUE 1.078, score 74.6",
+   "SkyLoop-13: in_chip_microfluidic, water_body, radiative_sky, storage 12.0 h, backup chiller, supply 35.0C -> physics 80.8, PUE 1.123, score 70.6",
+   "ChipRiver-95: single_phase_immersion, ground_loop, heat_reuse, dry_cooler, storage 4.0 h, backup none, supply 40.0C -> physics 65.4, PUE 1.078, score 60.3",
+   "HeatBank-32: in_chip_microfluidic, heat_reuse, storage 4.0 h, backup evaporative, supply 35.0C -> physics 63.4, PUE 1.089, score 52.7"
+  ],
+  "lessons": []
+ },
+ "pages": [
+  {
+   "method": "First principles",
+   "thought_experiment": "Mock thinking: follow the watt of heat from chip to sky.",
+   "key_insight": "Mock insight.",
+   "napkin_math": "1 MW / 50 W/m2 = 20,000 m2",
+   "design": {
+    "name": "CoolTide-61",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 35.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 0.0,
+    "trim": "none",
+    "heat_rejection": [
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     },
+     {
+      "method": "adiabatic_dry",
+      "oversize": 1.5
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": true,
+      "why": "Pilot starts up; coolant 10.0C below the chip limit."
+     },
+     "rack_density": {
+      "passed": false,
+      "why": "single_phase_immersion handles about 200 kW per rack; a 600 kW AI rack overheats."
+     },
+     "outage": {
+      "passed": false,
+      "why": "If the cooling plant trips (power blip, controller crash), chips hit their limit in 3.7 minutes; restarting takes about 5."
+     },
+     "freeze": {
+      "passed": true,
+      "why": "No freezing risk at the coldest site."
+     },
+     "scale_up": {
+      "passed": true,
+      "why": "100 MW fits: about 16.6 hectares of outdoor equipment."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 3,
+    "total": 5
+   }
+  },
+  {
+   "method": "Thought experiment",
+   "thought_experiment": "Mock thinking: follow the watt of heat from chip to sky.",
+   "key_insight": "Mock insight.",
+   "napkin_math": "1 MW / 50 W/m2 = 20,000 m2",
+   "design": {
+    "name": "CoolTide-71",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 50.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 4.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "adiabatic_dry",
+      "oversize": 1.5
+     },
+     {
+      "method": "heat_reuse"
+     },
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": true,
+      "why": "Pilot starts up; coolant 10.0C below the chip limit."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 241 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": true,
+      "why": "No freezing risk at the coldest site."
+     },
+     "scale_up": {
+      "passed": false,
+      "why": "A 100 MW campus needs about 32 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 4,
+    "total": 5
+   }
+  },
+  {
+   "method": "Mental prototype",
+   "thought_experiment": "Mock thinking: follow the watt of heat from chip to sky.",
+   "key_insight": "Mock insight.",
+   "napkin_math": "1 MW / 50 W/m2 = 20,000 m2",
+   "design": {
+    "name": "CoolTide-50",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 35.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 0.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "heat_reuse"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": true,
+      "why": "Pilot starts up; coolant 10.0C below the chip limit."
+     },
+     "rack_density": {
+      "passed": false,
+      "why": "single_phase_immersion handles about 200 kW per rack; a 600 kW AI rack overheats."
+     },
+     "outage": {
+      "passed": false,
+      "why": "If the cooling plant trips (power blip, controller crash), chips hit their limit in 3.7 minutes; restarting takes about 5."
+     },
+     "freeze": {
+      "passed": true,
+      "why": "No outdoor wet equipment to freeze."
+     },
+     "scale_up": {
+      "passed": true,
+      "why": "100 MW fits: about 0.2 hectares of outdoor equipment."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 0,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 0,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 3,
+    "total": 5
+   }
+  },
+  {
+   "method": "Inversion",
+   "thought_experiment": "Mock thinking: follow the watt of heat from chip to sky.",
+   "key_insight": "Mock insight.",
+   "napkin_math": "1 MW / 50 W/m2 = 20,000 m2",
+   "design": {
+    "name": "NightVault-35",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 50.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 12.0,
+    "trim": "none",
+    "heat_rejection": [
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": true,
+      "why": "Pilot starts up; coolant 10.0C below the chip limit."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 721 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": true,
+      "why": "No freezing risk at the coldest site."
+     },
+     "scale_up": {
+      "passed": true,
+      "why": "100 MW fits: about 0.9 hectares of outdoor equipment."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 5,
+    "total": 5
+   }
+  },
+  {
+   "method": "Analogy",
+   "thought_experiment": "Mock thinking: follow the watt of heat from chip to sky.",
+   "key_insight": "Mock insight.",
+   "napkin_math": "1 MW / 50 W/m2 = 20,000 m2",
+   "design": {
+    "name": "NightVault-5",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "cold_plate",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 50.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 8.0,
+    "trim": "none",
+    "heat_rejection": [
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     },
+     {
+      "method": "adiabatic_dry",
+      "oversize": 1.5
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": false,
+      "why": "Coolant at 50.0C is above the chip limit 45C: chips overheat on day one."
+     },
+     "rack_density": {
+      "passed": false,
+      "why": "cold_plate handles about 250 kW per rack; a 600 kW AI rack overheats."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 480 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": true,
+      "why": "No freezing risk at the coldest site."
+     },
+     "scale_up": {
+      "passed": false,
+      "why": "A 100 MW campus needs about 33 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 24,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 2,
+    "total": 5
+   }
+  },
+  {
+   "method": "Learn from the record",
+   "thought_experiment": "Mock thinking: follow the watt of heat from chip to sky.",
+   "key_insight": "Mock insight.",
+   "napkin_math": "1 MW / 50 W/m2 = 20,000 m2",
+   "design": {
+    "name": "ChipRiver-74",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 50.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 4.0,
+    "trim": "evaporative",
+    "heat_rejection": [
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "napkin": {
+    "checks": {
+     "commissioning": {
+      "passed": true,
+      "why": "Pilot starts up; coolant 10.0C below the chip limit."
+     },
+     "rack_density": {
+      "passed": true,
+      "why": "600 kW test rack stays within limits (prototype technology, TRL 4)."
+     },
+     "outage": {
+      "passed": true,
+      "why": "Coolant and storage keep chips safe for 241 minutes after a cooling plant trip."
+     },
+     "freeze": {
+      "passed": true,
+      "why": "No freezing risk at the coldest site."
+     },
+     "scale_up": {
+      "passed": false,
+      "why": "A 100 MW campus needs about 45 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn."
+     }
+    },
+    "hottest_day": {
+     "phoenix": {
+      "passive_hours_of_24": 11,
+      "overheat_hours": 0
+     },
+     "singapore": {
+      "passive_hours_of_24": 5,
+      "overheat_hours": 0
+     }
+    },
+    "passed": 4,
+    "total": 5
+   }
+  }
+ ],
+ "choice": {
+  "index": 0,
+  "why": "Mock: most tests passed on paper.",
+  "refinement": "none",
+  "novelty": {
+   "novelty": 8,
+   "closest_existing": "Microsoft zero-water closed loop",
+   "what_is_actually_new": "Combination of storage and radiative panels."
+  }
+ },
+ "tests": [
+  {
+   "id": "commissioning",
+   "name": "Commissioning at the design point"
+  },
+  {
+   "id": "rack_density",
+   "name": "600 kW AI rack test"
+  },
+  {
+   "id": "full_year",
+   "name": "Full year in 8 climates"
+  },
+  {
+   "id": "heat_wave",
+   "name": "Phoenix record heat wave (50C, 3 days)"
+  },
+  {
+   "id": "humid",
+   "name": "Singapore humid heat"
+  },
+  {
+   "id": "equipment_failure",
+   "name": "Equipment failure (lose 25% of main cooling)"
+  },
+  {
+   "id": "outage",
+   "name": "Cooling plant trip (ride-through)"
+  },
+  {
+   "id": "freeze",
+   "name": "Winter freeze (coldest site)"
+  },
+  {
+   "id": "scale_up",
+   "name": "Scale-up to a 100 MW campus"
+  },
+  {
+   "id": "economics",
+   "name": "Cost and payback"
+  }
+ ],
+ "initial": {
+  "design": {
+   "name": "CoolTide-61",
+   "one_line": "Mock design for testing the pipeline.",
+   "how_it_works": [
+    "Hot coolant leaves the chips.",
+    "Passive systems reject heat.",
+    "Storage covers hot hours."
+   ],
+   "what_is_new": "Mock novelty statement.",
+   "chip_interface": "single_phase_immersion",
+   "coolant": "water-glycol",
+   "fluorinated_fluid": false,
+   "supply_temp_C": 35.0,
+   "delta_T_C": 15.0,
+   "thermal_storage_hours": 0.0,
+   "trim": "none",
+   "heat_rejection": [
+    {
+     "method": "ground_loop",
+     "borehole_m_per_MW": 6000.0
+    },
+    {
+     "method": "adiabatic_dry",
+     "oversize": 1.5
+    },
+    {
+     "method": "evaporative"
+    }
+   ],
+   "claimed_wue": 0.0,
+   "claimed_pue": 1.05
+  },
+  "results": [
+   {
+    "id": "commissioning",
+    "name": "Commissioning at the design point",
+    "passed": true,
+    "why": "Pilot starts up; coolant 10.0C below the chip limit.",
+    "hint": "",
+    "readings": {
+     "supply_C": 35.0,
+     "return_C": 50.0,
+     "chip_limit_C": 45,
+     "margin_C": 10.0,
+     "input_problems": 0
+    }
+   },
+   {
+    "id": "rack_density",
+    "name": "600 kW AI rack test",
+    "passed": false,
+    "why": "single_phase_immersion handles about 200 kW per rack; a 600 kW AI rack overheats.",
+    "hint": "Only in_chip_microfluidic (prototype) or two_phase_immersion reach 600 kW in this lab.",
+    "readings": {
+     "rack_kW_supported": 200,
+     "target_kW": 600,
+     "technology_readiness": 8
+    }
+   },
+   {
+    "id": "full_year",
+    "name": "Full year in 8 climates",
+    "passed": true,
+    "why": "Zero water and PUE 1.079 at or below the zero-water baseline 1.095 across all climates.",
+    "hint": "",
+    "readings": {
+     "PUE": 1.079,
+     "baseline_PUE": 1.095,
+     "onsite_water_L_per_kWh": 0.017,
+     "cooling_water_L_per_kWh": 0.114,
+     "baseline_cooling_water": 0.118,
+     "chiller_hours": {
+      "Phoenix": 0,
+      "Dallas": 0,
+      "Ashburn": 0,
+      "Queretaro": 0,
+      "Santiago": 0,
+      "Singapore": 0,
+      "Dublin": 0,
+      "Hamina": 0
+     }
+    }
+   },
+   {
+    "id": "heat_wave",
+    "name": "Phoenix record heat wave (50C, 3 days)",
+    "passed": true,
+    "why": "Rides out a 50C heat wave with peak cooling power 0.079 (baseline 0.277).",
+    "hint": "",
+    "readings": {
+     "peak_air_C": 50.0,
+     "overheat_hours": 0,
+     "peak_cooling_power_per_MW_IT": 0.079,
+     "baseline_peak": 0.277,
+     "extra_chiller_hours": 0
+    }
+   },
+   {
+    "id": "humid",
+    "name": "Singapore humid heat",
+    "passed": true,
+    "why": "Works in Singapore at PUE 1.079 (baseline 1.098).",
+    "hint": "",
+    "readings": {
+     "PUE_singapore": 1.079,
+     "baseline_PUE_singapore": 1.098,
+     "water_L_per_kWh": 0.002,
+     "chiller_hours": 0,
+     "overheat_hours": 0
+    }
+   },
+   {
+    "id": "equipment_failure",
+    "name": "Equipment failure (lose 25% of main cooling)",
+    "passed": true,
+    "why": "Survives losing 25% of ground_loop; peak power rises from 0.079 to 0.079.",
+    "hint": "",
+    "readings": {
+     "failed_part": "25% of ground_loop",
+     "overheat_hours": 0,
+     "peak_power_normal": 0.079,
+     "peak_power_with_failure": 0.079
+    }
+   },
+   {
+    "id": "outage",
+    "name": "Cooling plant trip (ride-through)",
+    "passed": false,
+    "why": "If the cooling plant trips (power blip, controller crash), chips hit their limit in 3.7 minutes; restarting takes about 5.",
+    "hint": "Add thermal storage (even 0.5 h) or keep coolant further below the chip limit.",
+    "readings": {
+     "ride_through_minutes": 3.7,
+     "required_minutes": 5,
+     "storage_hours": 0.0
+    }
+   },
+   {
+    "id": "freeze",
+    "name": "Winter freeze (coldest site)",
+    "passed": true,
+    "why": "No freezing risk at the coldest site.",
+    "hint": "",
+    "readings": {
+     "coldest_air_C": -16.3,
+     "outdoor_equipment": [
+      "adiabatic_dry",
+      "evaporative"
+     ],
+     "coolant": "water-glycol"
+    }
+   },
+   {
+    "id": "scale_up",
+    "name": "Scale-up to a 100 MW campus",
+    "passed": true,
+    "why": "100 MW fits: about 16.6 hectares of outdoor equipment.",
+    "hint": "",
+    "readings": {
+     "outdoor_land_m2_per_MW": 1660,
+     "breakdown_m2_per_MW": {
+      "ground_loop": 1440,
+      "adiabatic_dry": 180,
+      "evaporative": 40,
+      "storage_tank": 0
+     },
+     "land_100MW_hectares": 16.6,
+     "storage_tank_100MW_m3": 0,
+     "boreholes_100MW": 4000,
+     "fits_at": [
+      "phoenix",
+      "dallas",
+      "ashburn",
+      "queretaro",
+      "santiago",
+      "dublin",
+      "hamina"
+     ]
+    }
+   },
+   {
+    "id": "economics",
+    "name": "Cost and payback",
+    "passed": false,
+    "why": "Costs $705,000/MW more and saves $11,213/MW/year: payback 63 years.",
+    "hint": "Cut the most expensive part or improve PUE further.",
+    "readings": {
+     "capex_per_MW": 1725000.0,
+     "baseline_capex_per_MW": 1020000.0,
+     "energy_saving_per_MW_year": 11213,
+     "heat_sales_per_MW_year": 0,
+     "payback_years": 62.9
+    }
+   }
+  ]
+ },
+ "experiments": [
+  {
+   "n": 1,
+   "target_id": "rack_density",
+   "target": "600 kW AI rack test",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "CoolTide-61",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 35.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 0.0,
+    "trim": "none",
+    "heat_rejection": [
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     },
+     {
+      "method": "adiabatic_dry",
+      "oversize": 1.5
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "HeatBank-78",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 1.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "heat_reuse"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 5.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 55.0,
+      "chip_limit_C": 45,
+      "margin_C": 5.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": false,
+     "why": "single_phase_immersion handles about 200 kW per rack; a 600 kW AI rack overheats.",
+     "hint": "Only in_chip_microfluidic (prototype) or two_phase_immersion reach 600 kW in this lab.",
+     "readings": {
+      "rack_kW_supported": 200,
+      "target_kW": 600,
+      "technology_readiness": 8
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "PUE 1.164 is worse than today's zero-water design (1.095).",
+     "hint": "Cut chiller hours: warmer coolant, bigger passive capacity, or storage for hot afternoons.",
+     "readings": {
+      "PUE": 1.164,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.207,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 8760,
+       "Dallas": 8759,
+       "Ashburn": 8759,
+       "Queretaro": 8760,
+       "Santiago": 8760,
+       "Singapore": 8760,
+       "Dublin": 8759,
+       "Hamina": 8758
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.234 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.234,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": false,
+     "why": "In Singapore PUE is 1.172 vs 1.098 for today's zero-water design.",
+     "hint": "Radiative panels and spraying work poorly in humid air; rely on warmer coolant or the sea (water_body).",
+     "readings": {
+      "PUE_singapore": 1.172,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 8760,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of heat_reuse; peak power rises from 0.225 to 0.225.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of heat_reuse",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.225,
+      "peak_power_with_failure": 0.225
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 62 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 61.8,
+      "required_minutes": 5,
+      "storage_hours": 1.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No outdoor wet equipment to freeze.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 0.2 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 24,
+      "breakdown_m2_per_MW": {
+       "heat_reuse": 20,
+       "storage_tank": 4
+      },
+      "land_100MW_hectares": 0.2,
+      "storage_tank_100MW_m3": 5733,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "singapore",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $620,000/MW more and saves $0/MW/year: never pays back.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1640000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": -48355,
+      "heat_sales_per_MW_year": 13490,
+      "payback_years": null
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [
+    "Full year in 8 climates",
+    "Singapore humid heat"
+   ],
+   "before": 7,
+   "after": 6,
+   "conclusion": "REJECTED - change reverted; it broke: Full year in 8 climates, Singapore humid heat"
+  },
+  {
+   "n": 2,
+   "target_id": "rack_density",
+   "target": "600 kW AI rack test",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "CoolTide-61",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 35.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 0.0,
+    "trim": "none",
+    "heat_rejection": [
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     },
+     {
+      "method": "adiabatic_dry",
+      "oversize": 1.5
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "HeatBank-16",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "cold_plate",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 50.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 2.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "heat_reuse"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": false,
+     "why": "Coolant at 50.0C is above the chip limit 45C: chips overheat on day one.",
+     "hint": "Lower supply_temp_C or use a chip interface that tolerates hotter coolant.",
+     "readings": {
+      "supply_C": 50.0,
+      "return_C": 65.0,
+      "chip_limit_C": 45,
+      "margin_C": -5.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": false,
+     "why": "cold_plate handles about 250 kW per rack; a 600 kW AI rack overheats.",
+     "hint": "Only in_chip_microfluidic (prototype) or two_phase_immersion reach 600 kW in this lab.",
+     "readings": {
+      "rack_kW_supported": 250,
+      "target_kW": 600,
+      "technology_readiness": 9
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "Overheats over the year at: Phoenix, Dallas, Ashburn, Queretaro, Santiago, Singapore (hot, Dublin, Hamina. Coolant 50C is hotter than cold_plate chips can take (max 45C). Chips would overheat.",
+     "hint": "Add capacity or a backup (trim) for the hours that fail.",
+     "readings": {
+      "PUE": 1.084,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 1.396,
+      "cooling_water_L_per_kWh": 1.501,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 0,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": false,
+     "why": "During a 3-day heat wave peaking at 50C the servers overheat for 0 hours.",
+     "hint": "Add backup cooling (trim chiller) or enough storage to cover the hottest afternoons.",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.085,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": false,
+     "why": "Overheats in Singapore's hot, humid climate.",
+     "hint": "Humid air ruins evaporative and radiative cooling; add dry capacity or a chiller.",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 1.551,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": false,
+     "why": "Losing a quarter of the ground_loop capacity in Phoenix overheats the servers for 0 hours.",
+     "hint": "Real sites need N+1 redundancy: oversize the main method or keep a backup (trim chiller).",
+     "readings": {
+      "failed_part": "25% of ground_loop",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.085,
+      "peak_power_with_failure": 0.085
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 120 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 120.0,
+      "required_minutes": 5,
+      "storage_hours": 2.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [
+       "evaporative"
+      ],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 15.1 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 1508,
+      "breakdown_m2_per_MW": {
+       "heat_reuse": 20,
+       "ground_loop": 1440,
+       "evaporative": 40,
+       "storage_tank": 8
+      },
+      "land_100MW_hectares": 15.1,
+      "storage_tank_100MW_m3": 11467,
+      "boreholes_100MW": 4000,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $810,000/MW more and saves $21,133/MW/year: payback 38 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1830000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 7709,
+      "heat_sales_per_MW_year": 13425,
+      "payback_years": 38.3
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [
+    "Commissioning at the design point",
+    "Full year in 8 climates",
+    "Phoenix record heat wave (50C, 3 days)",
+    "Singapore humid heat",
+    "Equipment failure (lose 25% of main cooling)"
+   ],
+   "before": 7,
+   "after": 3,
+   "conclusion": "REJECTED - change reverted; it broke: Commissioning at the design point, Full year in 8 climates, Phoenix record heat wave (50C, 3 days), Singapore humid heat, Equipment failure (lose 25% of main cooling)"
+  },
+  {
+   "n": 3,
+   "target_id": "rack_density",
+   "target": "600 kW AI rack test",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "CoolTide-61",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 35.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 0.0,
+    "trim": "none",
+    "heat_rejection": [
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     },
+     {
+      "method": "adiabatic_dry",
+      "oversize": 1.5
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "SkyLoop-3",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 50.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 10.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 50.0,
+      "return_C": 62.0,
+      "chip_limit_C": 60,
+      "margin_C": 10.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "PUE 1.128 is worse than today's zero-water design (1.095).",
+     "hint": "Cut chiller hours: warmer coolant, bigger passive capacity, or storage for hot afternoons.",
+     "readings": {
+      "PUE": 1.128,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.158,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 8759,
+       "Dallas": 8759,
+       "Ashburn": 8759,
+       "Queretaro": 8759,
+       "Santiago": 8759,
+       "Singapore": 8760,
+       "Dublin": 8759,
+       "Hamina": 8759
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.165 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.165,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": false,
+     "why": "In Singapore PUE is 1.171 vs 1.098 for today's zero-water design.",
+     "hint": "Radiative panels and spraying work poorly in humid air; rely on warmer coolant or the sea (water_body).",
+     "readings": {
+      "PUE_singapore": 1.171,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 8760,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of radiative_sky; peak power rises from 0.163 to 0.168.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of radiative_sky",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.163,
+      "peak_power_with_failure": 0.168
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 31 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 31.4,
+      "required_minutes": 5,
+      "storage_hours": 0.5
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [
+       "radiative_sky"
+      ],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": false,
+     "why": "A 100 MW campus needs about 30 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn.",
+     "hint": "Shrink the biggest item in the breakdown: panel area, borehole field, or storage tank.",
+     "readings": {
+      "outdoor_land_m2_per_MW": 3002,
+      "breakdown_m2_per_MW": {
+       "radiative_sky": 3000,
+       "storage_tank": 2
+      },
+      "land_100MW_hectares": 30.0,
+      "storage_tank_100MW_m3": 3583,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "queretaro",
+       "santiago",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $549,000/MW more and saves $0/MW/year: never pays back.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1569000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": -23126,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": null
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": true,
+   "broke": [
+    "Full year in 8 climates",
+    "Singapore humid heat",
+    "Scale-up to a 100 MW campus"
+   ],
+   "before": 7,
+   "after": 6,
+   "conclusion": "REJECTED - change reverted; it broke: Full year in 8 climates, Singapore humid heat, Scale-up to a 100 MW campus"
+  },
+  {
+   "n": 4,
+   "target_id": "rack_density",
+   "target": "600 kW AI rack test",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "CoolTide-61",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 35.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 0.0,
+    "trim": "none",
+    "heat_rejection": [
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     },
+     {
+      "method": "adiabatic_dry",
+      "oversize": 1.5
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "HeatBank-71",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "water_body"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 48.0,
+      "chip_limit_C": 60,
+      "margin_C": 20.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "PUE 1.135 is worse than today's zero-water design (1.095).",
+     "hint": "Cut chiller hours: warmer coolant, bigger passive capacity, or storage for hot afternoons.",
+     "readings": {
+      "PUE": 1.135,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.178,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 8760,
+       "Dallas": 8760,
+       "Ashburn": 8760,
+       "Queretaro": 8760,
+       "Santiago": 8760,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.21 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.21,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.09 (baseline 1.098).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.09,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of water_body; peak power rises from 0.202 to 0.204.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of water_body",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.202,
+      "peak_power_with_failure": 0.204
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 33 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 32.8,
+      "required_minutes": 5,
+      "storage_hours": 0.5
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No outdoor wet equipment to freeze.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 14.6 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 1464,
+      "breakdown_m2_per_MW": {
+       "water_body": 20,
+       "ground_loop": 1440,
+       "storage_tank": 4
+      },
+      "land_100MW_hectares": 14.6,
+      "storage_tank_100MW_m3": 5375,
+      "boreholes_100MW": 4000,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $720,000/MW more and saves $0/MW/year: never pays back.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1740000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": -28032,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": null
+     }
+    }
+   ],
+   "kept": true,
+   "target_passed": true,
+   "broke": [
+    "Full year in 8 climates"
+   ],
+   "before": 7,
+   "after": 8,
+   "conclusion": "CONFIRMED - change kept"
+  },
+  {
+   "n": 5,
+   "target_id": "full_year",
+   "target": "Full year in 8 climates",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "HeatBank-71",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "water_body"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "CoolTide-5",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "cold_plate",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 50.0,
+    "delta_T_C": 12.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": false,
+     "why": "Coolant at 50.0C is above the chip limit 45C: chips overheat on day one.",
+     "hint": "Lower supply_temp_C or use a chip interface that tolerates hotter coolant.",
+     "readings": {
+      "supply_C": 50.0,
+      "return_C": 62.0,
+      "chip_limit_C": 45,
+      "margin_C": -5.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": false,
+     "why": "cold_plate handles about 250 kW per rack; a 600 kW AI rack overheats.",
+     "hint": "Only in_chip_microfluidic (prototype) or two_phase_immersion reach 600 kW in this lab.",
+     "readings": {
+      "rack_kW_supported": 250,
+      "target_kW": 600,
+      "technology_readiness": 9
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "Overheats over the year at: Phoenix, Dallas, Ashburn, Queretaro, Santiago, Singapore (hot, Dublin, Hamina. Coolant 50C is hotter than cold_plate chips can take (max 45C). Chips would overheat.",
+     "hint": "Add capacity or a backup (trim) for the hours that fail.",
+     "readings": {
+      "PUE": 1.156,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.193,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 8760,
+       "Dallas": 8760,
+       "Ashburn": 8760,
+       "Queretaro": 8760,
+       "Santiago": 8760,
+       "Singapore": 8760,
+       "Dublin": 8760,
+       "Hamina": 8760
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": false,
+     "why": "During a 3-day heat wave peaking at 50C the servers overheat for 0 hours.",
+     "hint": "Add backup cooling (trim chiller) or enough storage to cover the hottest afternoons.",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.156,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": false,
+     "why": "Overheats in Singapore's hot, humid climate.",
+     "hint": "Humid air ruins evaporative and radiative cooling; add dry capacity or a chiller.",
+     "readings": {
+      "PUE_singapore": 1.156,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 8760,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": false,
+     "why": "Losing a quarter of the ground_loop capacity in Phoenix overheats the servers for 0 hours.",
+     "hint": "Real sites need N+1 redundancy: oversize the main method or keep a backup (trim chiller).",
+     "readings": {
+      "failed_part": "25% of ground_loop",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.156,
+      "peak_power_with_failure": 0.161
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 30 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 30.0,
+      "required_minutes": 5,
+      "storage_hours": 0.5
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No outdoor wet equipment to freeze.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 14.4 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 1442,
+      "breakdown_m2_per_MW": {
+       "ground_loop": 1440,
+       "storage_tank": 2
+      },
+      "land_100MW_hectares": 14.4,
+      "storage_tank_100MW_m3": 3583,
+      "boreholes_100MW": 4000,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $320,000/MW more and saves $0/MW/year: never pays back.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1340000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": -42749,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": null
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [
+    "Commissioning at the design point",
+    "600 kW AI rack test",
+    "Phoenix record heat wave (50C, 3 days)",
+    "Singapore humid heat",
+    "Equipment failure (lose 25% of main cooling)"
+   ],
+   "before": 8,
+   "after": 3,
+   "conclusion": "REJECTED - change reverted; it broke: Commissioning at the design point, 600 kW AI rack test, Phoenix record heat wave (50C, 3 days), Singapore humid heat, Equipment failure (lose 25% of main cooling)"
+  },
+  {
+   "n": 6,
+   "target_id": "full_year",
+   "target": "Full year in 8 climates",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "HeatBank-71",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "water_body"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "SkyLoop-49",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 50.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 2.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "evaporative"
+     },
+     {
+      "method": "heat_reuse"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 10.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 50.0,
+      "return_C": 65.0,
+      "chip_limit_C": 60,
+      "margin_C": 10.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "Uses 2.035 L/kWh fresh water on site; target is zero.",
+     "hint": "Replace evaporative parts with dry ones, or limit spraying to very few hours.",
+     "readings": {
+      "PUE": 1.09,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 2.035,
+      "cooling_water_L_per_kWh": 2.146,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 0,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.09 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.09,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.09 (baseline 1.098).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.09,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 2.035,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of evaporative; peak power rises from 0.09 to 0.204.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of evaporative",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.09,
+      "peak_power_with_failure": 0.204
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 121 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 121.4,
+      "required_minutes": 5,
+      "storage_hours": 2.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [
+       "evaporative"
+      ],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 0.7 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 68,
+      "breakdown_m2_per_MW": {
+       "evaporative": 40,
+       "heat_reuse": 20,
+       "storage_tank": 8
+      },
+      "land_100MW_hectares": 0.7,
+      "storage_tank_100MW_m3": 11467,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "singapore",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $640,000/MW more and saves $3,504/MW/year: payback 183 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1660000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 3504,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 182.6
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [],
+   "before": 8,
+   "after": 8,
+   "conclusion": "REJECTED - change reverted"
+  },
+  {
+   "n": 7,
+   "target_id": "full_year",
+   "target": "Full year in 8 climates",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "HeatBank-71",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "water_body"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "SkyLoop-39",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 45.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "water_body"
+     },
+     {
+      "method": "heat_reuse"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 15.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 45.0,
+      "return_C": 60.0,
+      "chip_limit_C": 60,
+      "margin_C": 15.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": true,
+     "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+     "hint": "",
+     "readings": {
+      "rack_kW_supported": 1000,
+      "target_kW": 600,
+      "technology_readiness": 4
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "PUE 1.147 is worse than today's zero-water design (1.095).",
+     "hint": "Cut chiller hours: warmer coolant, bigger passive capacity, or storage for hot afternoons.",
+     "readings": {
+      "PUE": 1.147,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 0.0,
+      "cooling_water_L_per_kWh": 0.196,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 8760,
+       "Dallas": 8760,
+       "Ashburn": 8760,
+       "Queretaro": 8760,
+       "Santiago": 8760,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.211 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.211,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.09 (baseline 1.098).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.09,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 0.0,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of water_body; peak power rises from 0.201 to 0.204.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of water_body",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.201,
+      "peak_power_with_failure": 0.204
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 32 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 32.1,
+      "required_minutes": 5,
+      "storage_hours": 0.5
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No outdoor wet equipment to freeze.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 0.4 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 42,
+      "breakdown_m2_per_MW": {
+       "water_body": 20,
+       "heat_reuse": 20,
+       "storage_tank": 2
+      },
+      "land_100MW_hectares": 0.4,
+      "storage_tank_100MW_m3": 2867,
+      "boreholes_100MW": 0,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "singapore",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $650,000/MW more and saves $0/MW/year: never pays back.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1670000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": -36442,
+      "heat_sales_per_MW_year": 1489,
+      "payback_years": null
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [],
+   "before": 8,
+   "after": 8,
+   "conclusion": "REJECTED - change reverted"
+  },
+  {
+   "n": 8,
+   "target_id": "economics",
+   "target": "Cost and payback",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "HeatBank-71",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "water_body"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "NightVault-49",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 2.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     },
+     {
+      "method": "evaporative"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 5.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 40.0,
+      "return_C": 48.0,
+      "chip_limit_C": 45,
+      "margin_C": 5.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": false,
+     "why": "single_phase_immersion handles about 200 kW per rack; a 600 kW AI rack overheats.",
+     "hint": "Only in_chip_microfluidic (prototype) or two_phase_immersion reach 600 kW in this lab.",
+     "readings": {
+      "rack_kW_supported": 200,
+      "target_kW": 600,
+      "technology_readiness": 8
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "Uses 1.541 L/kWh fresh water on site; target is zero.",
+     "hint": "Replace evaporative parts with dry ones, or limit spraying to very few hours.",
+     "readings": {
+      "PUE": 1.08,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 1.541,
+      "cooling_water_L_per_kWh": 1.64,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 0,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.08 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.08,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.08 (baseline 1.098).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.08,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 1.541,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of ground_loop; peak power rises from 0.08 to 0.08.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of ground_loop",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.08,
+      "peak_power_with_failure": 0.08
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 122 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 121.8,
+      "required_minutes": 5,
+      "storage_hours": 2.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [
+       "evaporative"
+      ],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 14.9 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 1494,
+      "breakdown_m2_per_MW": {
+       "ground_loop": 1440,
+       "evaporative": 40,
+       "storage_tank": 14
+      },
+      "land_100MW_hectares": 14.9,
+      "storage_tank_100MW_m3": 21500,
+      "boreholes_100MW": 4000,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $810,000/MW more and saves $10,512/MW/year: payback 77 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1830000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 10512,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 77.1
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [
+    "600 kW AI rack test"
+   ],
+   "before": 8,
+   "after": 7,
+   "conclusion": "REJECTED - change reverted; it broke: 600 kW AI rack test"
+  },
+  {
+   "n": 9,
+   "target_id": "economics",
+   "target": "Cost and payback",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "HeatBank-71",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "water_body"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "ChipRiver-3",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "single_phase_immersion",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 35.0,
+    "delta_T_C": 15.0,
+    "thermal_storage_hours": 2.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "evaporative"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     },
+     {
+      "method": "heat_reuse"
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": true,
+     "why": "Pilot starts up; coolant 10.0C below the chip limit.",
+     "hint": "",
+     "readings": {
+      "supply_C": 35.0,
+      "return_C": 50.0,
+      "chip_limit_C": 45,
+      "margin_C": 10.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": false,
+     "why": "single_phase_immersion handles about 200 kW per rack; a 600 kW AI rack overheats.",
+     "hint": "Only in_chip_microfluidic (prototype) or two_phase_immersion reach 600 kW in this lab.",
+     "readings": {
+      "rack_kW_supported": 200,
+      "target_kW": 600,
+      "technology_readiness": 8
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "Uses 2.014 L/kWh fresh water on site; target is zero.",
+     "hint": "Replace evaporative parts with dry ones, or limit spraying to very few hours.",
+     "readings": {
+      "PUE": 1.08,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 2.014,
+      "cooling_water_L_per_kWh": 2.113,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 0,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.08 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.08,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.08 (baseline 1.098).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.08,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 2.01,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of evaporative; peak power rises from 0.08 to 0.218.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of evaporative",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.08,
+      "peak_power_with_failure": 0.218
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 124 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 123.7,
+      "required_minutes": 5,
+      "storage_hours": 2.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [
+       "evaporative"
+      ],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": true,
+     "why": "100 MW fits: about 15.1 hectares of outdoor equipment.",
+     "hint": "",
+     "readings": {
+      "outdoor_land_m2_per_MW": 1508,
+      "breakdown_m2_per_MW": {
+       "evaporative": 40,
+       "ground_loop": 1440,
+       "heat_reuse": 20,
+       "storage_tank": 8
+      },
+      "land_100MW_hectares": 15.1,
+      "storage_tank_100MW_m3": 11467,
+      "boreholes_100MW": 4000,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "ashburn",
+       "queretaro",
+       "santiago",
+       "dublin",
+       "hamina"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $1,160,000/MW more and saves $10,512/MW/year: payback 110 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 2180000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 10512,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 110.4
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [
+    "600 kW AI rack test"
+   ],
+   "before": 8,
+   "after": 7,
+   "conclusion": "REJECTED - change reverted; it broke: 600 kW AI rack test"
+  },
+  {
+   "n": 10,
+   "target_id": "economics",
+   "target": "Cost and payback",
+   "hypothesis": "Mock: more storage and a chiller backup will fix it.",
+   "change": "add storage, chiller backup",
+   "prediction": "test passes",
+   "design_before": {
+    "name": "HeatBank-71",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "in_chip_microfluidic",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 40.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 0.5,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "water_body"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "design_after": {
+    "name": "CoolTide-41",
+    "one_line": "Mock design for testing the pipeline.",
+    "how_it_works": [
+     "Hot coolant leaves the chips.",
+     "Passive systems reject heat.",
+     "Storage covers hot hours."
+    ],
+    "what_is_new": "Mock novelty statement.",
+    "chip_interface": "cold_plate",
+    "coolant": "water-glycol",
+    "fluorinated_fluid": false,
+    "supply_temp_C": 45.0,
+    "delta_T_C": 8.0,
+    "thermal_storage_hours": 2.0,
+    "trim": "chiller",
+    "heat_rejection": [
+     {
+      "method": "radiative_sky",
+      "area_m2_per_MW": 3000.0
+     },
+     {
+      "method": "evaporative"
+     },
+     {
+      "method": "ground_loop",
+      "borehole_m_per_MW": 6000.0
+     }
+    ],
+    "claimed_wue": 0.0,
+    "claimed_pue": 1.05
+   },
+   "results_after": [
+    {
+     "id": "commissioning",
+     "name": "Commissioning at the design point",
+     "passed": false,
+     "why": "Only 0.0C safety margin to the chip limit; any sensor error or hot spot overheats chips.",
+     "hint": "Keep supply_temp_C at least 2C below the limit.",
+     "readings": {
+      "supply_C": 45.0,
+      "return_C": 53.0,
+      "chip_limit_C": 45,
+      "margin_C": 0.0,
+      "input_problems": 0
+     }
+    },
+    {
+     "id": "rack_density",
+     "name": "600 kW AI rack test",
+     "passed": false,
+     "why": "cold_plate handles about 250 kW per rack; a 600 kW AI rack overheats.",
+     "hint": "Only in_chip_microfluidic (prototype) or two_phase_immersion reach 600 kW in this lab.",
+     "readings": {
+      "rack_kW_supported": 250,
+      "target_kW": 600,
+      "technology_readiness": 9
+     }
+    },
+    {
+     "id": "full_year",
+     "name": "Full year in 8 climates",
+     "passed": false,
+     "why": "Uses 1.024 L/kWh fresh water on site; target is zero.",
+     "hint": "Replace evaporative parts with dry ones, or limit spraying to very few hours.",
+     "readings": {
+      "PUE": 1.083,
+      "baseline_PUE": 1.095,
+      "onsite_water_L_per_kWh": 1.024,
+      "cooling_water_L_per_kWh": 1.126,
+      "baseline_cooling_water": 0.118,
+      "chiller_hours": {
+       "Phoenix": 0,
+       "Dallas": 0,
+       "Ashburn": 0,
+       "Queretaro": 0,
+       "Santiago": 0,
+       "Singapore": 0,
+       "Dublin": 0,
+       "Hamina": 0
+      }
+     }
+    },
+    {
+     "id": "heat_wave",
+     "name": "Phoenix record heat wave (50C, 3 days)",
+     "passed": true,
+     "why": "Rides out a 50C heat wave with peak cooling power 0.085 (baseline 0.277).",
+     "hint": "",
+     "readings": {
+      "peak_air_C": 50.0,
+      "overheat_hours": 0,
+      "peak_cooling_power_per_MW_IT": 0.085,
+      "baseline_peak": 0.277,
+      "extra_chiller_hours": 0
+     }
+    },
+    {
+     "id": "humid",
+     "name": "Singapore humid heat",
+     "passed": true,
+     "why": "Works in Singapore at PUE 1.085 (baseline 1.098).",
+     "hint": "",
+     "readings": {
+      "PUE_singapore": 1.085,
+      "baseline_PUE_singapore": 1.098,
+      "water_L_per_kWh": 1.839,
+      "chiller_hours": 0,
+      "overheat_hours": 0
+     }
+    },
+    {
+     "id": "equipment_failure",
+     "name": "Equipment failure (lose 25% of main cooling)",
+     "passed": true,
+     "why": "Survives losing 25% of radiative_sky; peak power rises from 0.085 to 0.085.",
+     "hint": "",
+     "readings": {
+      "failed_part": "25% of radiative_sky",
+      "overheat_hours": 0,
+      "peak_power_normal": 0.085,
+      "peak_power_with_failure": 0.085
+     }
+    },
+    {
+     "id": "outage",
+     "name": "Cooling plant trip (ride-through)",
+     "passed": true,
+     "why": "Coolant and storage keep chips safe for 120 minutes after a cooling plant trip.",
+     "hint": "",
+     "readings": {
+      "ride_through_minutes": 120.0,
+      "required_minutes": 5,
+      "storage_hours": 2.0
+     }
+    },
+    {
+     "id": "freeze",
+     "name": "Winter freeze (coldest site)",
+     "passed": true,
+     "why": "No freezing risk at the coldest site.",
+     "hint": "",
+     "readings": {
+      "coldest_air_C": -16.3,
+      "outdoor_equipment": [
+       "radiative_sky",
+       "evaporative"
+      ],
+      "coolant": "water-glycol"
+     }
+    },
+    {
+     "id": "scale_up",
+     "name": "Scale-up to a 100 MW campus",
+     "passed": false,
+     "why": "A 100 MW campus needs about 45 hectares of outdoor equipment; that doesn't fit the land typically available in ashburn.",
+     "hint": "Shrink the biggest item in the breakdown: panel area, borehole field, or storage tank.",
+     "readings": {
+      "outdoor_land_m2_per_MW": 4494,
+      "breakdown_m2_per_MW": {
+       "radiative_sky": 3000,
+       "evaporative": 40,
+       "ground_loop": 1440,
+       "storage_tank": 14
+      },
+      "land_100MW_hectares": 44.9,
+      "storage_tank_100MW_m3": 21500,
+      "boreholes_100MW": 4000,
+      "fits_at": [
+       "phoenix",
+       "dallas",
+       "queretaro",
+       "santiago"
+      ]
+     }
+    },
+    {
+     "id": "economics",
+     "name": "Cost and payback",
+     "passed": false,
+     "why": "Costs $859,000/MW more and saves $8,410/MW/year: payback 102 years.",
+     "hint": "Cut the most expensive part or improve PUE further.",
+     "readings": {
+      "capex_per_MW": 1879000.0,
+      "baseline_capex_per_MW": 1020000.0,
+      "energy_saving_per_MW_year": 8410,
+      "heat_sales_per_MW_year": 0,
+      "payback_years": 102.1
+     }
+    }
+   ],
+   "kept": false,
+   "target_passed": false,
+   "broke": [
+    "Commissioning at the design point",
+    "600 kW AI rack test",
+    "Scale-up to a 100 MW campus"
+   ],
+   "before": 8,
+   "after": 5,
+   "conclusion": "REJECTED - change reverted; it broke: Commissioning at the design point, 600 kW AI rack test, Scale-up to a 100 MW campus"
+  }
+ ],
+ "final": {
+  "design": {
+   "name": "HeatBank-71",
+   "one_line": "Mock design for testing the pipeline.",
+   "how_it_works": [
+    "Hot coolant leaves the chips.",
+    "Passive systems reject heat.",
+    "Storage covers hot hours."
+   ],
+   "what_is_new": "Mock novelty statement.",
+   "chip_interface": "in_chip_microfluidic",
+   "coolant": "water-glycol",
+   "fluorinated_fluid": false,
+   "supply_temp_C": 40.0,
+   "delta_T_C": 8.0,
+   "thermal_storage_hours": 0.5,
+   "trim": "chiller",
+   "heat_rejection": [
+    {
+     "method": "water_body"
+    },
+    {
+     "method": "ground_loop",
+     "borehole_m_per_MW": 6000.0
+    }
+   ],
+   "claimed_wue": 0.0,
+   "claimed_pue": 1.05
+  },
+  "results": [
+   {
+    "id": "commissioning",
+    "name": "Commissioning at the design point",
+    "passed": true,
+    "why": "Pilot starts up; coolant 20.0C below the chip limit.",
+    "hint": "",
+    "readings": {
+     "supply_C": 40.0,
+     "return_C": 48.0,
+     "chip_limit_C": 60,
+     "margin_C": 20.0,
+     "input_problems": 0
+    }
+   },
+   {
+    "id": "rack_density",
+    "name": "600 kW AI rack test",
+    "passed": true,
+    "why": "600 kW test rack stays within limits (prototype technology, TRL 4).",
+    "hint": "",
+    "readings": {
+     "rack_kW_supported": 1000,
+     "target_kW": 600,
+     "technology_readiness": 4
+    }
+   },
+   {
+    "id": "full_year",
+    "name": "Full year in 8 climates",
+    "passed": false,
+    "why": "PUE 1.135 is worse than today's zero-water design (1.095).",
+    "hint": "Cut chiller hours: warmer coolant, bigger passive capacity, or storage for hot afternoons.",
+    "readings": {
+     "PUE": 1.135,
+     "baseline_PUE": 1.095,
+     "onsite_water_L_per_kWh": 0.0,
+     "cooling_water_L_per_kWh": 0.178,
+     "baseline_cooling_water": 0.118,
+     "chiller_hours": {
+      "Phoenix": 8760,
+      "Dallas": 8760,
+      "Ashburn": 8760,
+      "Queretaro": 8760,
+      "Santiago": 8760,
+      "Singapore": 0,
+      "Dublin": 0,
+      "Hamina": 0
+     }
+    }
+   },
+   {
+    "id": "heat_wave",
+    "name": "Phoenix record heat wave (50C, 3 days)",
+    "passed": true,
+    "why": "Rides out a 50C heat wave with peak cooling power 0.21 (baseline 0.277).",
+    "hint": "",
+    "readings": {
+     "peak_air_C": 50.0,
+     "overheat_hours": 0,
+     "peak_cooling_power_per_MW_IT": 0.21,
+     "baseline_peak": 0.277,
+     "extra_chiller_hours": 0
+    }
+   },
+   {
+    "id": "humid",
+    "name": "Singapore humid heat",
+    "passed": true,
+    "why": "Works in Singapore at PUE 1.09 (baseline 1.098).",
+    "hint": "",
+    "readings": {
+     "PUE_singapore": 1.09,
+     "baseline_PUE_singapore": 1.098,
+     "water_L_per_kWh": 0.0,
+     "chiller_hours": 0,
+     "overheat_hours": 0
+    }
+   },
+   {
+    "id": "equipment_failure",
+    "name": "Equipment failure (lose 25% of main cooling)",
+    "passed": true,
+    "why": "Survives losing 25% of water_body; peak power rises from 0.202 to 0.204.",
+    "hint": "",
+    "readings": {
+     "failed_part": "25% of water_body",
+     "overheat_hours": 0,
+     "peak_power_normal": 0.202,
+     "peak_power_with_failure": 0.204
+    }
+   },
+   {
+    "id": "outage",
+    "name": "Cooling plant trip (ride-through)",
+    "passed": true,
+    "why": "Coolant and storage keep chips safe for 33 minutes after a cooling plant trip.",
+    "hint": "",
+    "readings": {
+     "ride_through_minutes": 32.8,
+     "required_minutes": 5,
+     "storage_hours": 0.5
+    }
+   },
+   {
+    "id": "freeze",
+    "name": "Winter freeze (coldest site)",
+    "passed": true,
+    "why": "No outdoor wet equipment to freeze.",
+    "hint": "",
+    "readings": {
+     "coldest_air_C": -16.3,
+     "outdoor_equipment": [],
+     "coolant": "water-glycol"
+    }
+   },
+   {
+    "id": "scale_up",
+    "name": "Scale-up to a 100 MW campus",
+    "passed": true,
+    "why": "100 MW fits: about 14.6 hectares of outdoor equipment.",
+    "hint": "",
+    "readings": {
+     "outdoor_land_m2_per_MW": 1464,
+     "breakdown_m2_per_MW": {
+      "water_body": 20,
+      "ground_loop": 1440,
+      "storage_tank": 4
+     },
+     "land_100MW_hectares": 14.6,
+     "storage_tank_100MW_m3": 5375,
+     "boreholes_100MW": 4000,
+     "fits_at": [
+      "phoenix",
+      "dallas",
+      "ashburn",
+      "queretaro",
+      "santiago",
+      "dublin",
+      "hamina"
+     ]
+    }
+   },
+   {
+    "id": "economics",
+    "name": "Cost and payback",
+    "passed": false,
+    "why": "Costs $720,000/MW more and saves $0/MW/year: never pays back.",
+    "hint": "Cut the most expensive part or improve PUE further.",
+    "readings": {
+     "capex_per_MW": 1740000.0,
+     "baseline_capex_per_MW": 1020000.0,
+     "energy_saving_per_MW_year": -28032,
+     "heat_sales_per_MW_year": 0,
+     "payback_years": null
+    }
+   }
+  ]
+ }
+}
